@@ -1,3 +1,6 @@
+https://parovozvless.github.io/Pachmachmak/
+
+
 # Бюро случайных событий
 
 Небольшой адаптивный сайт на чистых HTML, CSS и JavaScript. Сборка, Node.js и сторонние библиотеки не нужны.
