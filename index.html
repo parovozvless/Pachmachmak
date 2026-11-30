@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Официальный портал Бюро случайных событий. Никакой пользы, зато с интерактивностью.">
+  <title>Бюро случайных событий — ничего не понятно</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Бюро случайных событий — наверх">
+      <span class="brand-mark">Б<span>С</span></span>
+      <span class="brand-name">БЮРО СЛУЧАЙНЫХ<br>СОБЫТИЙ</span>
+    </a>
+    <div class="top-meta">
+      <span class="live-dot"></span>
+      <span>СИСТЕМА ВРОДЕ РАБОТАЕТ</span>
+      <span class="top-clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> НЕЗАВИСИМОЕ УЧРЕЖДЕНИЕ СОМНИТЕЛЬНОГО НАЗНАЧЕНИЯ</p>
+        <h1>СЕГОДНЯ<br>НИЧЕГО <span class="stroke">НЕ</span><br><span class="accent">ПРОИЗОШЛО.</span></h1>
+        <div class="hero-bottom">
+          <p>И это, честно говоря,<br>вызывает вопросы.</p>
+          <a class="round-link" href="#departments" aria-label="Перейти к отделам">↓</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация летающей канцелярской скрепки">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="sun"></div>
+        <div class="floating-label label-top">ОБЪЕКТ № 0007</div>
+        <div class="paperclip">⌁</div>
+        <div class="floating-label label-bottom">НЕ ТРОГАТЬ. ОНО ДУМАЕТ.</div>
+        <span class="art-star star-a">✳</span>
+        <span class="art-star star-b">✳</span>
+        <span class="art-cross">＋</span>
+      </div>
+      <div class="hero-index">№ 000 — 404<br>СМЫСЛ НЕ НАЙДЕН</div>
+    </section>
+
+    <section class="ticker" aria-label="Срочные новости">
+      <div class="ticker-track">
+        <span>СРОЧНО: ГОЛУБЬ ОТКАЗАЛСЯ БЫТЬ ГОЛУБЕМ</span><b>✳</b>
+        <span>КАРТОФЕЛЬ ПОДТВЕРДИЛ СВОЮ НЕЗАВИСИМОСТЬ</span><b>✳</b>
+        <span>ПОНЕДЕЛЬНИК ПЕРЕНЕСЁН НА НЕИЗВЕСТНО КОГДА</span><b>✳</b>
+        <span>СРОЧНО: ГОЛУБЬ ОТКАЗАЛСЯ БЫТЬ ГОЛУБЕМ</span><b>✳</b>
+        <span>КАРТОФЕЛЬ ПОДТВЕРДИЛ СВОЮ НЕЗАВИСИМОСТЬ</span><b>✳</b>
+        <span>ПОНЕДЕЛЬНИК ПЕРЕНЕСЁН НА НЕИЗВЕСТНО КОГДА</span><b>✳</b>
+      </div>
+    </section>
+
+    <section class="section intro-grid" id="departments">
+      <div>
+        <p class="eyebrow">01 / ЧЕМ МЫ ЗАНИМАЕМСЯ</p>
+        <h2>Работаем,<br>чтобы <span class="accent">не работать.</span></h2>
+      </div>
+      <div class="intro-text">
+        <p>Мы — команда специалистов по вопросам, которые никто не задавал. Уже много лет изучаем пустоту, сортируем хаос по цветам и выдаём справки о том, что всё возможно.</p>
+        <p class="muted">Лицензия на здравый смысл находится на рассмотрении с 1987 года.</p>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Отделы бюро">
+      <article class="info-card card-lime">
+        <div class="card-head"><span>ОТДЕЛ 01</span><span class="card-symbol">↗</span></div>
+        <div class="card-emoji">🪴</div>
+        <h3>Озеленение<br>интернета</h3>
+        <p>Сажаем виртуальные огурцы. Урожай пока не загрузился.</p>
+        <span class="card-stamp">В ПРОЦЕССЕ</span>
+      </article>
+      <article class="info-card card-pink">
+        <div class="card-head"><span>ОТДЕЛ 02</span><span class="card-symbol">↗</span></div>
+        <div class="card-emoji">🛸</div>
+        <h3>Межпланетная<br>бухгалтерия</h3>
+        <p>Сверяем долги Марса перед Юпитером. Суммы подозрительно круглые.</p>
+        <span class="card-stamp">НЕТ ДОСТУПА</span>
+      </article>
+      <article class="info-card card-blue">
+        <div class="card-head"><span>ОТДЕЛ 03</span><span class="card-symbol">↗</span></div>
+        <div class="card-emoji">🧦</div>
+        <h3>Поиск пропавших<br>носков</h3>
+        <p>Последний раз их видели рядом со стиральной машиной. Все отрицают.</p>
+        <span class="card-stamp">ДЕЛО ОТКРЫТО</span>
+      </article>
+    </section>
+
+    <section class="random-section section">
+      <div class="random-copy">
+        <p class="eyebrow">02 / НАУЧНЫЙ ЭКСПЕРИМЕНТ</p>
+        <h2>Узнай, что<br>случится <span class="accent">дальше.</span></h2>
+        <p>Наш суперкомпьютер из калькулятора и двух яблок готов предсказать ближайшее будущее.</p>
+        <button class="action-button" id="randomButton" type="button">
+          <span>СГЕНЕРИРОВАТЬ СОБЫТИЕ</span><span class="button-arrow">↗</span>
+        </button>
+      </div>
+      <div class="prediction" aria-live="polite">
+        <div class="prediction-top"><span>ПРОГНОЗ № <b id="predictionNumber">001</b></span><span class="prediction-status"><i></i> ТОЧНОСТЬ: НЕИЗВЕСТНА</span></div>
+        <div class="prediction-body">
+          <span class="quote-mark">“</span>
+          <p id="predictionText">Через 4 минуты один носок вспомнит, где оставил свою пару.</p>
+        </div>
+        <div class="prediction-bottom"><span>ОДОБРЕНО КОМИТЕТОМ</span><span>✳ БС / 2026</span></div>
+      </div>
+    </section>
+
+    <section class="numbers section">
+      <div class="number-item"><strong id="clickCount">0</strong><span>СЛУЧАЙНОСТЕЙ<br>СГЕНЕРИРОВАНО</span></div>
+      <div class="number-item"><strong>−3</strong><span>СМЫСЛА<br>В КВАДРАТЕ</span></div>
+      <div class="number-item"><strong>∞</strong><span>НЕОТВЕЧЕННЫХ<br>ВОПРОСОВ</span></div>
+      <div class="number-note">* ЦИФРЫ ПОЛУЧЕНЫ ПУТЁМ ДОЛГИХ И СЛОЖНЫХ ПОДСЧЁТОВ НА ПАЛЬЦАХ.</div>
+    </section>
+
+    <section class="bottom-callout">
+      <div class="callout-mark">БС<span>®</span></div>
+      <div><p class="eyebrow">НА ЭТОМ ОФИЦИАЛЬНАЯ ЧАСТЬ ЗАКАНЧИВАЕТСЯ</p><h2>Пожалуйста,<br>не кормите <span>сервер.</span></h2></div>
+      <div class="callout-side">ОН УЖЕ ПОЕЛ.<br>ОН ПРОСИТ ЕЩЁ.</div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© БЮРО СЛУЧАЙНЫХ СОБЫТИЙ, 2026</span>
+    <span>СДЕЛАНО БЕЗ ОСОБОЙ ПРИЧИНЫ <b>✳</b></span>
+    <a href="#top">НАВЕРХ ↑</a>
+  </footer>
+</body>
+</html>
