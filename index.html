@@ -2,228 +2,1103 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Официально неофициальный портал онлайн МГЕ-паровозика. Сервис временно недоступен. Всегда.">
-  <title>МГЕ-ПАРОВОЗИК // система недоступна</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Russo+One&display=swap');
-    :root{--bg:#090909;--panel:#111311;--line:#343b31;--green:#b7ff42;--red:#ff4242;--muted:#858b7e;--white:#e9eee2;--mono:'IBM Plex Mono',ui-monospace,monospace;--display:'Russo One',Impact,sans-serif}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:var(--mono);min-height:100vh;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#caff9a 4px,transparent 5px);mix-blend-mode:screen}
-    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(ellipse at center,transparent 45%,#000 100%);}
-    a{color:inherit}
-    .noise{position:fixed;inset:-50%;z-index:8;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:noise .18s steps(2) infinite}
-    @keyframes noise{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
-    .wrap{width:min(1120px,calc(100% - 34px));margin:auto;position:relative;z-index:2}
-    .topbar{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.13em;color:var(--muted)}
-    .brand{font-family:var(--display);font-size:15px;letter-spacing:.04em;color:var(--green)}
-    .live{display:flex;align-items:center;gap:8px;color:var(--red)}
-    .dot{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 12px var(--red);animation:pulse 1s infinite}
-    @keyframes pulse{50%{opacity:.15}}
-    .hero{padding:76px 0 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
-    .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--green);margin-bottom:20px}
-    h1{font-family:var(--display);font-size:clamp(48px,8vw,95px);line-height:.91;margin:0 0 24px;letter-spacing:-.045em;text-transform:uppercase;text-shadow:3px 0 rgba(255,66,66,.55),-3px 0 rgba(91,255,190,.25);animation:headline 4s infinite}
-    @keyframes headline{0%,94%,100%{transform:translate(0)}95%{transform:translate(3px,-1px)}97%{transform:translate(-2px,1px)}}
-    h1 span{color:var(--green);display:block}
-    .intro{color:#a7ad9e;max-width:570px;font-size:13px;line-height:1.85}
-    .stamp{display:inline-block;margin-top:22px;border:1px solid var(--red);color:var(--red);padding:8px 11px;font-size:10px;letter-spacing:.1em;transform:rotate(-2deg)}
-    .trainbox{border:1px solid var(--line);background:linear-gradient(145deg,#171b15,#0b0d0b);padding:22px;position:relative;overflow:hidden;min-height:275px}
-    .trainbox:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(183,255,66,.07) 50%,transparent 80%);transform:translateX(-100%);animation:sweep 4s infinite}
-    @keyframes sweep{60%,100%{transform:translateX(100%)}}
-    .boxhead{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.13em}
-    .train-art{font-size:65px;white-space:nowrap;letter-spacing:-15px;text-align:center;padding:34px 0 20px;filter:drop-shadow(0 0 14px rgba(183,255,66,.22));animation:train 5s ease-in-out infinite}
-    @keyframes train{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
-    .meter-label{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:8px}
-    .meter{height:7px;background:#282c25;overflow:hidden}
-    .meter i{height:100%;display:block;width:13%;background:var(--green);animation:meter 2.8s steps(5) infinite}
-    @keyframes meter{0%{width:13%}25%{width:77%}45%{width:6%}72%{width:91%}100%{width:0}}
-    .section-title{font-family:var(--display);font-size:25px;margin:0 0 16px;text-transform:uppercase}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:58px}
-    .panel{border:1px solid var(--line);background:var(--panel);padding:22px;position:relative;min-width:0}
-    .panel:after{content:"ERR";position:absolute;right:13px;top:12px;color:#444d3d;font-size:9px;letter-spacing:.15em}
-    .panel h2{font-family:var(--display);font-size:18px;margin:0 0 17px;color:var(--green);font-weight:400}
-    .field-label{display:block;color:var(--muted);font-size:10px;margin-bottom:8px;letter-spacing:.1em}
-    input{width:100%;border:1px solid #414a3a;background:#090b09;color:var(--white);font:13px var(--mono);padding:14px;outline:none;border-radius:0}
-    input:focus{border-color:var(--green);box-shadow:0 0 0 2px #b7ff4220}
-    button{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--green);color:#0a0c08;background:var(--green);padding:14px 16px;cursor:pointer;width:100%;margin-top:11px;transition:.15s}
-    button:hover{background:#d0ff8d;transform:translateY(-1px)}
-    button:active{transform:translateY(1px)}
-    button.secondary{background:transparent;color:var(--green)}
-    button.secondary:hover{background:#b7ff4215}
-    .tiny{font-size:10px;line-height:1.7;color:var(--muted);margin:13px 0 0}
-    .statusrow{display:flex;justify-content:space-between;border-bottom:1px dashed #30372b;padding:10px 0;font-size:11px;gap:14px}
-    .statusrow:last-child{border:0}
-    .bad{color:var(--red)}.good{color:var(--green)}
-    .log{background:#080a08;border:1px solid #252b22;height:180px;overflow:hidden;padding:12px;font-size:10px;line-height:1.8;color:#89917e;position:relative}
-    .logline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .logline b{color:var(--red);font-weight:500}
-    .logline em{color:var(--green);font-style:normal}
-    .bottom{border-top:1px solid var(--line);padding:22px 0 36px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:9px;line-height:1.8;letter-spacing:.08em}
-    .toast-area{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100% - 36px));z-index:30;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-    .toast{border:1px solid var(--red);background:#190b0b;color:#ffd9d9;padding:12px 14px;font-size:10px;line-height:1.6;box-shadow:0 8px 30px #000b;animation:toastIn .2s ease-out,toastOut .35s 3.8s forwards}
-    .toast b{color:var(--red);display:block;margin-bottom:3px;letter-spacing:.1em}
-    @keyframes toastIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
-    @keyframes toastOut{to{opacity:0;transform:translateX(30px)}}
-    .glitch{animation:glitch .25s steps(2) 1}
-    @keyframes glitch{0%{transform:translate(0)}25%{transform:translate(4px,0);filter:hue-rotate(70deg)}50%{transform:translate(-4px,1px)}75%{transform:translate(2px,-1px);filter:contrast(2)}100%{transform:translate(0)}}
-    .broken{color:var(--red);font-size:10px;margin-top:10px;min-height:16px}
-    .ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;color:var(--green);font-size:10px;letter-spacing:.14em}
-    .ticker span{display:inline-block;animation:marquee 26s linear infinite}
-    @keyframes marquee{to{transform:translateX(-50%)}}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:54px 0 38px;gap:25px}.trainbox{min-height:220px}.grid{grid-template-columns:1fr}.topbar{font-size:8px}.brand{font-size:12px}.bottom{flex-direction:column}.train-art{font-size:54px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e6ebf1">
+  <meta name="author" content="ByKirilldual0987">
+  <meta name="description" content="Интерактивная браузерная демонстрация Lire News Bot 4.2.1: Telegram-подобный чат, персональная лента, оценки, закладки и виртуальное время. Новости в демо вымышлены.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lire News Bot 4.2.1 — интерактивное демо">
+  <meta property="og:description" content="Попробуйте демо персонального новостного бота: чат, лента, оценки, закладки и виртуальные часы. Без подключения к реальным источникам.">
+  <meta property="og:url" content="https://parovozvless.github.io/Pachmachmak/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://parovozvless.github.io/Pachmachmak/">
+  <title>Lire News Bot 4.2.1 — интерактивное демо</title>
 </head>
 <body>
-  <div class="noise"></div>
-  <header class="wrap topbar">
-    <div class="brand">МП//ONLINE</div>
-    <div>ПОРТАЛ УЧАСТИЯ · ВЕРСИЯ 0.0.4-НЕСТАБИЛЬНАЯ</div>
-    <div class="live"><i class="dot"></i> <span id="top-status">СВЯЗЬ ОТСУТСТВУЕТ</span></div>
-  </header>
+<style>
+/* Layout: пульт демонстрации слева, телефон с чатом справа; на узком экране пульт — выезжающая панель. */
+:root{
+  --ground:#e6ebf1; --panel:#f6f8fb; --panel-2:#ffffff; --line:#d5dce5; --ink:#17202b; --ink-2:#5a6878; --ink-3:#8a97a6;
+  --acc:#2f7fd8; --acc-ink:#ffffff; --ok:#2e9e5b; --warn:#c98a12; --bad:#d04a4a;
+  --tg-head:#ffffff; --tg-head-ink:#0f1a24; --tg-sub:#8590a0; --tg-bg-a:#cfe0c3; --tg-bg-b:#b4cfd9; --tg-in:#ffffff; --tg-out:#e3f6cf;
+  --tg-ink:#0d1620; --tg-link:#2a77c4; --tg-meta:#7f8c99; --tg-kb:rgba(40,60,80,.28); --tg-kb-ink:#ffffff; --tg-kb-on:rgba(30,50,70,.46);
+  --tg-bar:#ffffff; --tg-field:#f1f3f5; --tg-line:#e3e7ec; --tg-pill:rgba(40,60,80,.32);
+  --shadow:0 18px 50px rgba(20,35,55,.22);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0d1218; --panel:#141b23; --panel-2:#1a232d; --line:#27323f; --ink:#e7edf4; --ink-2:#a2afbd; --ink-3:#6f7e8e;
+  --acc:#5aa6f0; --acc-ink:#0b1722; --ok:#4cc27c; --warn:#e0a63a; --bad:#ec7777;
+  --tg-head:#17212b; --tg-head-ink:#f2f6fa; --tg-sub:#7b8a99; --tg-bg-a:#0e1a25; --tg-bg-b:#16283a; --tg-in:#182533; --tg-out:#2b5278;
+  --tg-ink:#f2f6fa; --tg-link:#6ab3f3; --tg-meta:#7f93a6; --tg-kb:rgba(10,20,32,.55); --tg-kb-ink:#e9f2fb; --tg-kb-on:rgba(10,20,32,.8);
+  --tg-bar:#17212b; --tg-field:#0e1621; --tg-line:#0e1621; --tg-pill:rgba(10,20,32,.55);
+  --shadow:0 18px 50px rgba(0,0,0,.55); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0d1218; --panel:#141b23; --panel-2:#1a232d; --line:#27323f; --ink:#e7edf4; --ink-2:#a2afbd; --ink-3:#6f7e8e;
+  --acc:#5aa6f0; --acc-ink:#0b1722; --ok:#4cc27c; --warn:#e0a63a; --bad:#ec7777;
+  --tg-head:#17212b; --tg-head-ink:#f2f6fa; --tg-sub:#7b8a99; --tg-bg-a:#0e1a25; --tg-bg-b:#16283a; --tg-in:#182533; --tg-out:#2b5278;
+  --tg-ink:#f2f6fa; --tg-link:#6ab3f3; --tg-meta:#7f93a6; --tg-kb:rgba(10,20,32,.55); --tg-kb-ink:#e9f2fb; --tg-kb-on:rgba(10,20,32,.8);
+  --tg-bar:#17212b; --tg-field:#0e1621; --tg-line:#0e1621; --tg-pill:rgba(10,20,32,.55);
+  --shadow:0 18px 50px rgba(0,0,0,.55); color-scheme:dark}
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">[ ДОБРО ПОЖАЛОВАТЬ В СИСТЕМУ ]</div>
-        <h1>МГЕ<span>ПАРОВОЗИК</span></h1>
-        <p class="intro">Самая передовая платформа для участия в онлайн-паровозике. Объединяем людей, серверные ошибки и бесконечное ожидание подключения в одном цифровом пространстве.</p>
-        <div class="stamp">ОФИЦИАЛЬНО НЕ РАБОТАЕТ</div>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.4 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(300px,390px) minmax(0,440px);gap:28px;justify-content:center;align-items:center;padding-block:20px}
+.phone{height:min(880px,100%);width:100%;display:flex;flex-direction:column;background:var(--tg-bar);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid var(--line);min-width:0}
+
+/* ---------- Telegram ---------- */
+.tg-head{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tg-head);color:var(--tg-head-ink);border-bottom:1px solid var(--tg-line);flex:none;z-index:3}
+.tg-head .ib{background:none;border:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--tg-sub);flex:none}
+.tg-head .ib:hover{background:var(--tg-field)}
+.ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff9a3c,#e8453c 55%,#b3257a);display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none;letter-spacing:-.5px}
+.tg-title{min-width:0;flex:1}
+.tg-title b{display:flex;align-items:center;gap:5px;font-size:16px;font-weight:600;white-space:nowrap}
+.tg-title small{display:block;color:var(--tg-sub);font-size:13px}
+.verified{width:15px;height:15px;color:var(--tg-link);flex:none}
+.chat{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/46px 46px,
+    radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px) 0 0/34px 34px,
+    linear-gradient(160deg,var(--tg-bg-a),var(--tg-bg-b))}
+.msgs{flex:1;overflow-y:auto;padding:10px 10px 8px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth;overscroll-behavior:contain}
+.msgs::-webkit-scrollbar{width:6px}.msgs::-webkit-scrollbar-thumb{background:rgba(120,140,160,.35);border-radius:3px}
+.dsep{align-self:center;margin:8px 0 6px;padding:2px 10px;border-radius:12px;background:var(--tg-pill);color:#fff;font-size:12.5px;font-weight:500}
+.row{display:flex;flex-direction:column;max-width:100%;animation:pop .18s ease-out}
+.row.in{align-items:flex-start}.row.out{align-items:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.mw{display:inline-flex;flex-direction:column;align-items:stretch;max-width:min(86%,390px);gap:3px;min-width:0}
+.mw.wide{min-width:min(290px,86%)}
+.bub{position:relative;padding:6px 10px 6px;border-radius:12px;color:var(--tg-ink);font-size:15px;line-height:1.32;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.in .bub{background:var(--tg-in);border-bottom-left-radius:4px}
+.out .bub{background:var(--tg-out);border-bottom-right-radius:4px}
+.bub b{font-weight:600}.bub i{font-style:italic}
+.bub code{font-family:var(--mono);font-size:13.5px;background:rgba(120,140,160,.2);padding:0 4px;border-radius:4px}
+.bub a,.bub .cmd{color:var(--tg-link);text-decoration:none;cursor:pointer}
+.bub a:hover,.bub .cmd:hover{text-decoration:underline}
+.meta{float:right;margin:7px 0 -3px 12px;font-size:11.5px;color:var(--tg-meta);display:inline-flex;gap:4px;align-items:center;white-space:nowrap;user-select:none;line-height:1}
+.meta .ed{font-style:italic}
+.meta svg{width:16px;height:11px;color:var(--tg-link)}
+.bub a.pv{color:var(--tg-ink)}
+.pv{display:block;margin:0 0 6px;padding-left:9px;border-left:2.5px solid var(--pv,#e8453c);white-space:normal;text-decoration:none;color:inherit;cursor:pointer}
+.pv .site{color:var(--pv,#e8453c);font-weight:600;font-size:13.5px}
+.pv .pt{font-weight:600;font-size:14.5px;margin:1px 0 2px;line-height:1.25}
+.pv .pd{font-size:13.5px;line-height:1.3;opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv .art{margin-top:6px;border-radius:7px;aspect-ratio:2.6/1;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 18% 28%,hsl(var(--h) 80% 62%/.95),transparent 52%),radial-gradient(circle at 84% 78%,hsl(calc(var(--h) + 55) 75% 48%),transparent 58%),linear-gradient(135deg,hsl(var(--h) 55% 22%),hsl(calc(var(--h) + 28) 60% 38%))}
+.pv .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.pv .art span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.pv .art em{position:absolute;right:6px;bottom:5px;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.35);color:#fff;padding:1px 5px;border-radius:4px}
+.kb{display:flex;flex-direction:column;gap:3px}
+.kbr{display:flex;gap:3px}
+.kbb{flex:1;min-width:0;border:0;border-radius:8px;background:var(--tg-kb);color:var(--tg-kb-ink);padding:8px 6px;font-size:14px;line-height:1.15;text-align:center;font-weight:500;backdrop-filter:blur(6px);transition:background .12s,transform .12s}
+.kbb:hover{background:var(--tg-kb-on)}
+.kbb.pressed{background:var(--tg-kb-on);transform:scale(.96)}
+.empty{margin:auto;max-width:300px;text-align:center;padding:22px 20px;border-radius:16px;background:var(--tg-pill);color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty .ava{width:68px;height:68px;font-size:32px}
+.empty h3{margin:4px 0 0;font-size:18px}
+.empty p{margin:0;font-size:14px;line-height:1.4;opacity:.92}
+.toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-14px);background:rgba(20,28,38,.92);color:#fff;padding:8px 14px;border-radius:12px;font-size:14px;max-width:84%;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:6}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cmdlist{position:absolute;left:0;right:0;bottom:100%;background:var(--tg-bar);border-top:1px solid var(--tg-line);max-height:260px;overflow:auto;z-index:5;box-shadow:0 -8px 24px rgba(0,0,0,.14)}
+.cmdlist button{display:flex;gap:10px;width:100%;align-items:baseline;text-align:left;background:none;border:0;padding:9px 14px;color:var(--tg-ink)}
+.cmdlist button:hover{background:var(--tg-field)}
+.cmdlist .c{color:var(--tg-link);font-weight:600;min-width:84px}.cmdlist .d{color:var(--tg-sub);font-size:13.5px}
+.tg-bar{position:relative;flex:none;background:var(--tg-bar);border-top:1px solid var(--tg-line);padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.tg-bar form{display:flex;align-items:flex-end;gap:6px}
+.tg-bar .ib{flex:none;width:38px;height:38px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--tg-sub)}
+.tg-bar .ib:hover{background:var(--tg-field)}
+.tg-bar .menu{width:auto;border-radius:19px;padding:0 12px;display:flex;gap:6px;align-items:center;color:var(--tg-link);font-weight:600;font-size:14px;background:var(--tg-field)}
+.tg-bar textarea{flex:1;min-width:0;resize:none;border:0;border-radius:19px;background:var(--tg-field);color:var(--tg-ink);padding:9px 14px;font:15px/1.3 var(--sans);height:38px;max-height:110px}
+.tg-bar textarea::placeholder{color:var(--tg-sub)}
+.send{color:var(--acc)!important}
+.startbtn{width:100%;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700;letter-spacing:.06em;padding:12px;font-size:15px}
+.attach{position:absolute;left:10px;bottom:100%;margin-bottom:6px;background:var(--tg-bar);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);overflow:hidden;z-index:5;min-width:260px}
+.attach button{display:flex;gap:10px;width:100%;align-items:baseline;text-align:left;background:none;border:0;padding:9px 14px;color:var(--tg-ink)}
+.attach button:hover{background:var(--tg-field)}
+.attach .c{color:var(--tg-link);font-weight:600;min-width:80px}.attach .d{color:var(--tg-sub);font-size:13.5px}
+
+/* ---------- Пульт ---------- */
+.panel{height:min(880px,100%);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;min-width:0}
+.panel::-webkit-scrollbar{width:6px}.panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.card h2{margin:0 0 8px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 2px 0}
+.brand b{font-size:17px;letter-spacing:-.01em}.brand span{color:var(--ink-2);font-size:12.5px}
+.clock{font:600 27px/1.1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font:500 12.5px/1.4 var(--sans);color:var(--ink-2);letter-spacing:0;margin-top:3px}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}.dot.live{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:7px 4px;font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.btn.pri:hover{color:var(--acc-ink);filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:default}
+.line{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.line input,.line select{flex:1;min-width:0;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:12.5px var(--sans)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:1}
+.seg button{flex:1;border:0;background:var(--panel-2);padding:7px 2px;font-size:12px;font-weight:600;color:var(--ink-2);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:4px 10px;font:12px var(--mono);color:var(--ink)}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:5px 10px;font-size:12.5px}
+.kv dt{color:var(--ink-3)}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.w{display:grid;grid-template-columns:116px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin-top:3px}
+.w i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.w i u{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px}
+.w span:last-child{font:12px var(--mono);text-align:right;color:var(--ink-2)}
+.ce{display:grid;grid-template-columns:1fr 54px;gap:3px 8px;font-size:11.5px;margin-top:5px;align-items:center}
+.ce code{font:11.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce .bar{grid-column:1/3;height:3px;border-radius:2px;background:var(--line);overflow:hidden}.ce .bar u{display:block;height:100%;background:var(--ok)}
+.ce .bar u.low{background:var(--warn)}
+.ce span{text-align:right;font:11.5px var(--mono);color:var(--ink-2)}
+.logw{max-height:210px;overflow:auto;font:11.5px/1.5 var(--mono);color:var(--ink-2)}
+.logw div{display:grid;grid-template-columns:54px 1fr;gap:6px}.logw b{color:var(--ink-3);font-weight:500}
+.logw .t-ev{color:var(--acc)}.logw .t-warn{color:var(--warn)}.logw .t-ok{color:var(--ok)}
+.note{font-size:12px;color:var(--ink-2);line-height:1.45;margin:0}
+.demo-cap{margin-top:8px;font-size:12.5px;color:var(--ink);min-height:18px}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;margin-top:8px}
+.tog button{width:40px;height:22px;border-radius:11px;border:0;background:var(--line);position:relative;flex:none;transition:background .15s}
+.tog button::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.tog button.on{background:var(--ok)}.tog button.on::after{transform:translateX(18px)}
+
+.demobar{display:none}
+.close-panel{display:none}
+@media (max-width:900px){
+  body{padding-left:0;padding-right:0}
+  .app{display:block;height:100vh;height:100dvh;padding:0}
+  .phone{height:100vh;height:100dvh;border-radius:0;border:0;box-shadow:none}
+  .demobar{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px max(12px,env(safe-area-inset-left,0px)) 6px max(12px,env(safe-area-inset-right,0px));background:var(--panel);border-bottom:1px solid var(--line);font:600 12.5px var(--mono);color:var(--ink);flex:none}
+  .demobar button{border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);border-radius:8px;padding:5px 10px;font:600 12.5px var(--sans)}
+  .panel{position:fixed;inset:0;z-index:20;height:auto;background:var(--ground);padding:12px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));transform:translateY(102%);transition:transform .25s ease;visibility:hidden}
+  .panel.open{transform:none;visibility:visible}
+  .close-panel{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="app">
+  <aside class="panel" id="panel" aria-label="Пульт демонстрации">
+    <div class="brand">
+      <div class="ava" style="width:36px;height:36px;font-size:17px">L</div>
+      <div style="flex:1;min-width:0"><b>Lire News 4.2.1</b><br><span>Пульт демонстрации</span></div>
+      <button class="btn close-panel" id="closePanel" style="padding:6px 12px">Закрыть</button>
+    </div>
+
+    <section class="card">
+      <h2>Время сервера <span class="state"><i class="dot" id="clockDot"></i><span id="clockState">пауза</span></span></h2>
+      <div class="clock" id="clockBig">—<small id="clockSub"></small></div>
+      <div class="btns" id="stepBtns">
+        <button class="btn" data-ms="30000">+30 с</button>
+        <button class="btn" data-ms="300000">+5 мин</button>
+        <button class="btn" data-ms="900000">+15 мин</button>
+        <button class="btn" data-ms="3600000">+1 ч</button>
+        <button class="btn" data-ms="21600000">+6 ч</button>
+        <button class="btn" data-ms="86400000">+1 день</button>
+        <button class="btn" data-ms="604800000">+7 дней</button>
+        <button class="btn pri" id="toDigest">До 09:00</button>
       </div>
-      <div class="trainbox">
-        <div class="boxhead"><span>TRAIN_CORE.EXE</span><span class="bad">NOT RESPONDING</span></div>
-        <div class="train-art" aria-label="Паровоз">🚂💨🚃🚃</div>
-        <div class="meter-label"><span>СИНХРОНИЗАЦИЯ ПАРОВОЗИКА</span><span id="percent">13%</span></div>
-        <div class="meter"><i></i></div>
-        <div class="statusrow"><span>Состояние локомотива</span><b class="bad">НЕ НАЙДЕН</b></div>
+      <div class="line">
+        <input type="datetime-local" id="gotoDt" aria-label="Перейти ко времени">
+        <button class="btn" id="gotoBtn" style="flex:none;padding:7px 12px">Перейти</button>
       </div>
+      <div class="line">
+        <button class="btn" id="playBtn" style="flex:none;min-width:88px">▶ Ход</button>
+        <div class="seg" id="speedSeg">
+          <button data-sp="1">×1</button><button data-sp="60" class="on">×60</button><button data-sp="600">×600</button><button data-sp="3600">×3600</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:8px">Время идёт только вперёд. Фоновые задачи бота (прогрев кэша каждые 10 мин, проверка дайджеста) срабатывают по ходу перемотки.</p>
     </section>
 
-    <div class="ticker"><span>⚠ ПОДКЛЮЧЕНИЕ НЕ УДАЛОСЬ · ОШИБКА 503 · ПАРОВОЗИК УЕХАЛ БЕЗ ВАС · ПОВТОРНАЯ ПОПЫТКА · ОШИБКА 0x000МГЕ · СЕРВЕР ДУМАЕТ · ПОДКЛЮЧЕНИЕ НЕ УДАЛОСЬ · ОШИБКА 503 · ПАРОВОЗИК УЕХАЛ БЕЗ ВАС · ПОВТОРНАЯ ПОПЫТКА · ОШИБКА 0x000МГЕ · СЕРВЕР ДУМАЕТ · </span></div>
-
-    <section style="padding-top:38px">
-      <h2 class="section-title">Попасть в состав</h2>
-      <div class="grid">
-        <div class="panel">
-          <h2>Заявка на посадку</h2>
-          <form id="join-form">
-            <label class="field-label" for="nickname">ВАШ НИКНЕЙМ</label>
-            <input id="nickname" name="nickname" maxlength="24" autocomplete="off" placeholder="например, Вася_404">
-            <button type="submit" id="join-btn">ЗАПРОСИТЬ МЕСТО В ПАРОВОЗИКЕ ↗</button>
-            <div class="broken" id="join-error" aria-live="polite"></div>
-          </form>
-          <p class="tiny">Нажимая кнопку, вы соглашаетесь с тем, что ничего не произойдёт. Введённый ник никуда не отправляется и не сохраняется.</p>
-        </div>
-        <div class="panel">
-          <h2>Состояние сервера</h2>
-          <div class="statusrow"><span>Главный сервер</span><b class="bad">ОТКАЗ</b></div>
-          <div class="statusrow"><span>Очередь участников</span><b class="bad">∞ / 0</b></div>
-          <div class="statusrow"><span>Свободные вагоны</span><b class="bad">NaN</b></div>
-          <div class="statusrow"><span>Последний успешный вход</span><b>НИКОГДА</b></div>
-          <div class="statusrow"><span>Ответ диспетчера</span><b class="bad">TIMEOUT</b></div>
-          <button type="button" class="secondary" id="refresh-btn">ПЕРЕПРОВЕРИТЬ СОЕДИНЕНИЕ</button>
-        </div>
-        <div class="panel">
-          <h2>Журнал неисправностей</h2>
-          <div class="log" id="log" aria-live="polite">
-            <div class="logline">[16:04:01] <b>ERROR</b> — locomotive.exe не отвечает</div>
-            <div class="logline">[16:04:02] <em>INFO</em> — выполняется повторная попытка...</div>
-            <div class="logline">[16:04:03] <b>FATAL</b> — повторная попытка тоже не удалась</div>
-            <div class="logline">[16:04:04] <b>ERROR</b> — вагон №∞ не найден</div>
-            <div class="logline">[16:04:05] <b>WARN</b> — диспетчер вышел из чата</div>
-          </div>
-        </div>
-        <div class="panel">
-          <h2>Помощь и поддержка</h2>
-          <p class="tiny" style="font-size:11px;margin-top:0">Возникла проблема? Отлично. У нас всё время проблемы.</p>
-          <div class="statusrow"><span>FAQ</span><b class="bad">404 NOT FOUND</b></div>
-          <div class="statusrow"><span>Техническая поддержка</span><b class="bad">НЕ В СЕТИ</b></div>
-          <div class="statusrow"><span>Кнопка «Помогите»</span><b class="bad">ОТКЛЮЧЕНА</b></div>
-          <button type="button" class="secondary" id="help-btn">ПОЗВАТЬ ДИСПЕТЧЕРА</button>
-        </div>
-      </div>
+    <section class="card">
+      <h2>Автодемо</h2>
+      <div class="row2"><button class="btn pri" id="autoBtn" style="padding:9px">▶ Показать всё автоматически</button></div>
+      <div class="demo-cap" id="demoCap">От /start до дайджеста и устаревшей ленты, около двух минут.</div>
     </section>
+
+    <section class="card">
+      <h2>Быстрые команды</h2>
+      <div class="chips" id="quick"></div>
+    </section>
+
+    <section class="card">
+      <h2>Бот изнутри</h2>
+      <dl class="kv" id="state"></dl>
+      <div id="weights" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <h2>Кэш <span id="cacheN" style="font:11px var(--mono);letter-spacing:0;text-transform:none"></span></h2>
+      <div id="cache"></div>
+    </section>
+
+    <section class="card">
+      <h2>Окружение</h2>
+      <div style="font-size:12.5px;color:var(--ink-2)">Сеть источников</div>
+      <div class="line" style="margin-top:6px"><div class="seg" id="netSeg">
+        <button data-net="ok" class="on">Нормальная</button><button data-net="slow">Медленная</button><button data-net="err">Сбои</button>
+      </div></div>
+      <div class="tog"><span>Фоновый прогрев кэша</span><button id="warmTog" class="on" aria-label="Прогрев кэша"></button></div>
+      <p class="note" style="margin-top:8px">Дедлайн сборки ленты в демо сжат с 45 до 9 секунд, чтобы «не успел ⏱» было видно сразу.</p>
+      <div class="line"><button class="btn" id="resetBtn" style="flex:1;padding:8px">Сбросить демо</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Журнал фоновых задач</h2>
+      <div class="logw" id="log"></div>
+    </section>
+
+    <p class="note" style="padding:0 4px 6px">Все новости и источники в демо вымышлены, сеть не используется. Это модель логики из исходников LireBot 4.2.1: скоринг, кэш, прогресс-статус, дайджест, оценки.</p>
+  </aside>
+
+  <main class="phone" id="phone">
+    <div class="demobar"><span id="miniClock">—</span><button id="openPanel">⏱ Пульт</button></div>
+    <header class="tg-head">
+      <button class="ib" id="backBtn" aria-label="Назад"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ava">L</div>
+      <div class="tg-title"><b>Lire News <svg class="verified" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.4 1.7 2.9-.2 1.3 2.6 2.6 1.3-.2 2.9L22.7 12l-1.7 2.4.2 2.9-2.6 1.3-1.3 2.6-2.9-.2L12 22.2l-2.4-1.7-2.9.2-1.3-2.6-2.6-1.3.2-2.9L1.3 12l1.7-2.4-.2-2.9 2.6-1.3 1.3-2.6 2.9.2z"/><path d="M8.2 12.3l2.5 2.5 5-5.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>бот</small></div>
+      <button class="ib" data-stub="Поиск по чату отключён в демо" aria-label="Поиск"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="ib" data-stub="Меню чата отключено в демо" aria-label="Ещё"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+    </header>
+    <div class="chat">
+      <div class="msgs" id="msgs"></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <div class="tg-bar" id="bar"></div>
   </main>
+</div>
 
-  <footer class="wrap bottom">
-    <div>© 2026 МГЕ-ПАРОВОЗИК. ВСЕ ПРАВА НЕ ЗАЩИЩЕНЫ.</div>
-    <div>СДЕЛАНО С ОШИБКАМИ И ЛЮБОВЬЮ К НЕРАБОТАЮЩИМ СИСТЕМАМ.</div>
-    <div>HTTP STATUS: <span class="bad">503 SERVICE UNAVAILABLE</span></div>
-  </footer>
-  <div class="toast-area" id="toasts" aria-live="assertive"></div>
+<script>
+'use strict';
+/* =====================================================================
+   Модель бота Lire News 4.2.1 (логика из lirebot/*.py) + эмулятор Telegram
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pad = n => String(n).padStart(2, '0');
+const DAY = 86400000;
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WD = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 
-  <script>
-    (() => {
-      const errors = [
-        ['ОШИБКА 503', 'Сервер паровозика временно недоступен. Попробуйте никогда.'],
-        ['КРИТИЧЕСКИЙ СБОЙ', 'Локомотив потерял связь с реальностью.'],
-        ['ТАЙМ-АУТ', 'Диспетчер не ответил в течение 0 миллисекунд.'],
-        ['ОШИБКА 0xМГЕ', 'Обнаружено слишком много паровозика. Система перегружена.'],
-        ['404: ВАГОН НЕ НАЙДЕН', 'Запрошенный вагон существует только в другой сборке сайта.'],
-        ['СБОЙ СИНХРОНИЗАЦИИ', 'Ваше место в очереди переместилось в отрицательное измерение.']
-      ];
-      const log = document.getElementById('log');
-      const toasts = document.getElementById('toasts');
-      const joinError = document.getElementById('join-error');
-      const topStatus = document.getElementById('top-status');
-      const percent = document.getElementById('percent');
-      let count = 0;
-      const pad = n => String(n).padStart(2, '0');
-      function time(){const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}
-      function pick(){return errors[Math.floor(Math.random()*errors.length)];}
-      function addLog(level, message){
-        const line=document.createElement('div'); line.className='logline';
-        const tag=document.createElement('b'); tag.textContent=level;
-        line.append(`[${time()}] `,tag,` — ${message}`); log.appendChild(line);
-        while(log.children.length>8) log.removeChild(log.firstChild);
-        log.scrollTop=log.scrollHeight;
+/* ---------- настройки (config.py) ---------- */
+const S = { version: '4.2.1', pageSize: 5, cacheTtl: 900, refreshSecs: 600, digestHour: 9, deadlineSec: 9, uid: 1 };
+
+/* ---------- виртуальные часы ---------- */
+const START = Date.UTC(2026, 11, 11, 8, 40, 0);
+const CLOCK = { now: START, playing: false, speed: 60 };
+const hm = t => { const d = new Date(t); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+const hms = t => hm(t) + ':' + pad(new Date(t).getUTCSeconds());
+const dm = t => { const d = new Date(t); return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1); };
+const fmtDT = t => dm(t) + ' ' + hm(t);
+const isoDay = t => new Date(t).toISOString().slice(0, 10);
+const dayStart = t => Math.floor(t / DAY) * DAY;
+const longDate = t => { const d = new Date(t); return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const dayLabel = t => { const d = new Date(t); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
+
+/* ---------- справочники (topics.py) ---------- */
+const TOPICS = {
+  world:   { name: '🌍 В мире',     ico: '🌍', hue: 212, ru: 1 },
+  russia:  { name: '🇷🇺 Россия',    ico: '🇷🇺', hue: 355 },
+  tech:    { name: '💻 Технологии', ico: '💻', hue: 262 },
+  science: { name: '🔬 Наука',      ico: '🔬', hue: 172 },
+  games:   { name: '🎮 Игры',       ico: '🎮', hue: 286 },
+  sport:   { name: '⚽ Спорт',      ico: '⚽', hue: 135 },
+  finance: { name: '💰 Экономика',  ico: '💰', hue: 46 },
+  kino:    { name: '🎬 Кино',       ico: '🎬', hue: 328 },
+  auto:    { name: '🚗 Авто',       ico: '🚗', hue: 22 },
+  space:   { name: '🚀 Космос',     ico: '🚀', hue: 236 },
+};
+const REGIONS = {
+  ru: { name: '🇷🇺 Россия', lang: 'ru' }, us: { name: '🇺🇸 США', lang: 'en' }, gb: { name: '🇬🇧 Британия', lang: 'en' },
+  de: { name: '🇩🇪 Германия', lang: 'de' }, fr: { name: '🇫🇷 Франция', lang: 'fr' }, es: { name: '🇪🇸 Испания', lang: 'es' },
+  it: { name: '🇮🇹 Италия', lang: 'it' }, tr: { name: '🇹🇷 Турция', lang: 'tr' }, kz: { name: '🇰🇿 Казахстан', lang: 'ru' },
+  by: { name: '🇧🇾 Беларусь', lang: 'ru' }, ua: { name: '🇺🇦 Украина', lang: 'uk' }, jp: { name: '🇯🇵 Япония', lang: 'ja' },
+  cn: { name: '🇨🇳 Китай', lang: 'zh' }, in: { name: '🇮🇳 Индия', lang: 'en' },
+};
+const RU_ONLY = ['russia'];
+const TREND_TOPICS = ['world', 'tech', 'sport', 'finance'];
+const COMMANDS = [
+  ['feed', '📰 Моя лента'], ['topics', '🎯 Мои интересы'], ['regions', '🌍 Страны новостей'], ['settings', '⚙️ Настройки'],
+  ['trend', '🔥 Горячее сейчас'], ['saved', '⭐ Закладки'], ['search', '🔍 Поиск новостей'], ['digest', '☀️ Утренний дайджест'], ['help', 'ℹ️ Помощь'],
+];
+
+/* ---------- вымышленный источник новостей ---------- */
+const SRC_RU = {
+  world: ['Мировой вестник', 'Глобус 24', 'Лента событий'], russia: ['Российский курьер', 'Страна сегодня', 'Лента событий'],
+  tech: ['Технопульс', 'Байт-новости', 'Лента событий'], science: ['НаукаСегодня', 'Лаборатория', 'Лента событий'],
+  games: ['ГеймЛайн', 'Пиксель', 'Лента событий'], sport: ['СпортКурьер', 'Матч-центр', 'Лента событий'],
+  finance: ['Деловой день', 'Рынок и мы', 'Лента событий'], kino: ['Киноплёнка', 'Премьера', 'Лента событий'],
+  auto: ['Автопульс', 'На дороге', 'Лента событий'], space: ['Звёздный вестник', 'Орбита', 'Лента событий'],
+};
+const SRC_FOREIGN = { us: 'Daily Demo', gb: 'The Demo Courier', in: 'Demo India Today', de: 'Tageblatt Demo', fr: 'Le Quotidien Démo', es: 'Diario Demo',
+  it: 'Il Corriere Demo', tr: 'Demo Gazete', ua: 'Демо-Вісті', jp: 'デモ新聞', cn: '示例日报', kz: 'Степь Today', by: 'Неман 24' };
+const CITIES_W = ['Женеве', 'Вене', 'Лиссабоне', 'Сингапуре', 'Найроби', 'Хельсинки'];
+const CITIES_R = ['Казани', 'Новосибирске', 'Калининграде', 'Екатеринбурге', 'Нижнем Новгороде', 'Самаре', 'Владивостоке'];
+const POOL = {
+  world: [
+    'Страны региона договорились о единых правилах морских перевозок|Соглашение рассчитано на {n} лет и затрагивает {n2} крупных портов.',
+    'В {w} прошёл международный климатический саммит|Участники обсудили сокращение выбросов к 2035 году и обмен технологиями.',
+    'Спасатели завершили эвакуацию после наводнения на юге страны|Уровень воды начал снижаться, власти открыли {n} пунктов временного размещения.',
+    'Делегации обсудили открытие новых авиамаршрутов между столицами|Первые рейсы могут начаться уже весной, сообщили в профильных ведомствах.',
+    'Учёные и дипломаты представили план защиты Арктики|Документ предусматривает единые правила для научных станций и судоходства.',
+    'Фестиваль городов-побратимов собрал гостей из {n2} стран|Программа включала выставки, концерты и обмен кулинарными традициями.',
+    'Международный рейтинг качества жизни: северные страны вновь в лидерах|Эксперты отмечают рост интереса к удалённой работе и доступному жилью.',
+    'Страны-участницы продлили программу обмена студентами|В следующем учебном году по ней поедут более {n}00 человек.',
+    'В {w} открылась выставка о морских путешествиях XIX века|Среди экспонатов навигационные приборы, карты и судовые журналы.',
+    'Эксперты предупредили о ранней и холодной зиме в Европе|Синоптики советуют заранее проверить отопление и запасы топлива.',
+  ],
+  russia: [
+    'В {c} открыли новую линию городской электрички|Поезда будут ходить с интервалом {n2} минут в часы пик.',
+    'Синоптики: на этой неделе в центральных регионах похолодание до −{t}°|Ожидаются снег и порывистый ветер, на дорогах возможен гололёд.',
+    'Школьники региона представили рекордное число проектов на олимпиаде|В финал вышли команды из {n2} городов.',
+    'Власти {c} заявили о завершении ремонта набережной на месяц раньше срока|Работы охватили более {n} тысяч квадратных метров.',
+    'Музеи страны перешли на зимний график работы|В праздничные дни многие площадки продлят часы посещения.',
+    'Волонтёры собрали более {n} тысяч подарков для детских домов|Акция проходила в {n2} городах и продлилась три недели.',
+    'В регионах стартовала программа бесплатных курсов цифровой грамотности|Записаться можно онлайн, занятия пройдут в библиотеках и школах.',
+    'Железнодорожники запустили дополнительные рейсы к новогодним праздникам|Билеты на новые поезда уже доступны в кассах и приложениях.',
+    'В {c} запустили единый проездной на все виды транспорта|Карту можно пополнить через мобильное приложение.',
+    'Дорожные службы подготовили технику к снегопадам|По данным мэрии, в городе работает более {n}0 единиц техники.',
+  ],
+  tech: [
+    'Разработчики представили открытый ИИ-помощник для работы без интернета|Модель помещается в {n2} ГБ памяти и запускается на обычном ноутбуке.',
+    'Вышло крупное обновление популярного браузера: что нового|Добавлены вкладки-группы, экономия заряда и новый менеджер паролей.',
+    'Новая версия ядра Linux ускорила работу файловых систем на {p}%|Разработчики отдельно отметили улучшения для накопителей NVMe.',
+    'Стартап показал складной смартфон с экраном без заметной складки|Продажи планируются во втором квартале следующего года.',
+    'Исследователи нашли способ продлить ресурс аккумуляторов в два раза|Метод основан на новом составе электролита и пока проходит испытания.',
+    'Дата-центры переходят на жидкостное охлаждение|Операторы рассчитывают снизить энергопотребление на {p}%.',
+    'Производители ноутбуков анонсировали модели с автономностью до {n2} часов|Новинки получили экономичные процессоры и яркие матовые экраны.',
+    'В открытом доступе появился инструмент для автоматической проверки качества кода|Он поддерживает {n2} языков и работает как плагин для редакторов.',
+    'Операторы связи расширили сети нового поколения в {n2} городах|Скорость в тестах превысила {n}0 Мбит/с.',
+    'Умные колонки научились различать голоса членов семьи|Обновление выходит поэтапно, сначала для владельцев старших моделей.',
+  ],
+  science: [
+    'Астрономы обнаружили планету, где за сутки бывает два рассвета|Объект вращается вокруг двойной звезды на расстоянии около {n}0 световых лет.',
+    'Биологи расшифровали геном редкого глубоководного кальмара|Работа поможет понять, как животные приспосабливаются к давлению.',
+    'Археологи нашли поселение возрастом около {k} лет|Среди находок керамика, украшения и остатки жилищ.',
+    'Физики описали новый класс материалов с необычными магнитными свойствами|Результаты опубликованы в профильном журнале и ждут проверки.',
+    'Медики испытали метод ранней диагностики по анализу дыхания|В пилотной группе участвовали {n}0 добровольцев.',
+    'Океанологи измерили рекордную глубину залегания холодных течений|Данные помогут уточнить климатические модели.',
+    'Нейросеть научили прогнозировать погоду на {n2} дней вперёд точнее прежних моделей|Разработчики подчёркивают, что система требует меньше вычислений.',
+    'Палеонтологи восстановили облик древнего хищника по новым находкам|Животное жило около {n}0 миллионов лет назад.',
+    'Учёные вырастили на лабораторной установке кристаллы рекордного размера|Это упростит производство оптических приборов.',
+    'Экспедиция вернулась с образцами льда из центра ледника|Анализ покажет состав атмосферы за последние {k} лет.',
+  ],
+  games: [
+    'Студия анонсировала дополнение к популярной ролевой игре|Новая сюжетная линия добавит {n2} часов прохождения и новый регион.',
+    'Инди-проект про лесного духа собрал {n} тысяч предзаказов|Авторы говорят, что релиз состоится в первом квартале.',
+    'Закрытое тестирование кооперативного шутера стартует в январе|Заявки принимаются на официальном сайте игры.',
+    'В цифровых магазинах начались зимние распродажи: скидки до {p}%|В подборку попали сотни проектов, включая свежие релизы.',
+    'Разработчики гоночной серии показали первый геймплей новой части|В ролике показали динамическую погоду и ночные заезды.',
+    'Киберспортивная лига объявила призовой фонд сезона в {n} млн|Матчи пройдут на {n2} площадках в разных странах.',
+    'Модификация для классической стратегии получила официальную поддержку|Авторы моддинга добавили новые кампании и улучшенный искусственный интеллект.',
+    'Портативная консоль получила обновление с улучшенной автономностью|Владельцы сообщают о прибавке до часа работы.',
+    'Игровая студия запустила программу поддержки начинающих разработчиков|Победители получат грант и наставника из индустрии.',
+    'Фанаты завершили перевод культовой приключенческой игры на {n2} языков|Проект занял у волонтёров почти два года.',
+  ],
+  sport: [
+    '«Северный Ветер» обыграл «Балтику» в матче с шестью голами|Решающий мяч забит на {n2}-й минуте после стандартного положения.',
+    'Сборная по биатлону выиграла эстафету на этапе Кубка|Финишный отрезок команда прошла без единого штрафного круга.',
+    'Теннисистка выиграла турнир, не отдав ни одного сета|В финале она переиграла соперницу за {n2}0 минут.',
+    'Баскетбольный клуб подписал новичка из зарубежной лиги|Контракт рассчитан на два сезона, игрок уже присоединился к команде.',
+    'Хоккеисты «Уральских Волков» прервали серию из {n2} поражений|Победу принёс гол в овертайме.',
+    'Марафон в {c} собрал рекордные {n} тысяч участников|Победитель преодолел дистанцию быстрее прошлогоднего результата.',
+    'Фигуристы показали новые программы на контрольных прокатах|Тренеры отметили сложность элементов и работу над артистизмом.',
+    'Тренер объявил состав на ближайший отборочный матч|В списке {n2} игроков, среди них два дебютанта.',
+    'Пловцы обновили национальный рекорд на дистанции 200 метров|Прежнее достижение держалось более {n2} лет.',
+    'Команда по керлингу вышла в плей-офф чемпионата|Решающий матч группового этапа завершился со счётом 7:5.',
+  ],
+  finance: [
+    'Аналитики ожидают замедления инфляции в следующем квартале|Главным фактором называют стабильные цены на продовольствие.',
+    'Рынок готовится к неделе насыщенной статистики|Инвесторы следят за данными по промышленности и розничным продажам.',
+    'Объём онлайн-торговли перед праздниками вырос на {p}%|Самыми популярными категориями стали электроника и подарки.',
+    'Малый бизнес получил новые льготные кредиты на модернизацию|Программа рассчитана на {n2} регионов и действует до конца года.',
+    'Индекс деловой активности в промышленности вырос второй месяц подряд|Эксперты связывают это с ростом внутреннего спроса.',
+    'Банки упростили открытие вкладов через мобильные приложения|Теперь оформление занимает около {n2} минут.',
+    'Аренда офисов в крупных городах стабилизировалась|Девелоперы отмечают рост спроса на небольшие гибкие пространства.',
+    'Эксперты: спрос на ипотеку вырос после запуска новых программ|Средний срок рассмотрения заявки сократился до {n2} дней.',
+    'Маркетплейсы увеличили число пунктов выдачи на {p}%|Наибольший рост показали малые города.',
+    'Доля безналичных платежей в магазинах достигла нового максимума|Наличные чаще используют в небольших населённых пунктах.',
+  ],
+  kino: [
+    'Вышел первый трейлер фантастической драмы о колонии на Марсе|Премьера запланирована на конец следующего года.',
+    'Фестиваль документального кино объявил программу|В конкурсе участвуют {n2} фильмов из разных стран.',
+    'Сериал про детективов 80-х продлён на второй сезон|Съёмки начнутся весной, большая часть актёрского состава сохранится.',
+    'Режиссёр рассказал о съёмках фильма в горах Алтая|По его словам, группа работала при температуре до −{t}°.',
+    'Анимационный фильм собрал в прокате {n} млн за выходные|Картина возглавила рейтинг, обойдя две новые премьеры.',
+    'Композитор написал музыку к новой экранизации классического романа|Саундтрек записан с живым оркестром.',
+    'Кинотеатры вернули в прокат культовые фильмы к зимним каникулам|Показы пройдут в оригинальном формате с обновлённым звуком.',
+    'Объявлен актёрский состав мини-сериала о полярниках|Съёмки пройдут в павильонах и на настоящем леднике.',
+    'Короткометражка студентов получила награду на международном фестивале|Фильм снят на смартфон за {n2} съёмочных дней.',
+    'Стриминговый сервис анонсировал подборку классики к праздникам|В каталог добавят более {n}0 восстановленных фильмов.',
+  ],
+  auto: [
+    'Производитель показал электрокроссовер с запасом хода {n2}0 км|Серийное производство стартует в следующем году.',
+    'В {c} запустили сеть быстрых зарядных станций вдоль трассы|Зарядка до 80% занимает около {n2} минут.',
+    'Зимняя резина: как выбрать комплект и когда менять|Эксперты советуют ориентироваться на среднесуточную температуру.',
+    'Новый седан получил гибридную установку с расходом {l} л на 100 км|Продажи в России пока не планируются.',
+    'Как прогревать двигатель в мороз: советы механиков|Специалисты не рекомендуют долгий прогрев на холостых оборотах.',
+    'Выставка раритетных автомобилей открылась в выставочном центре|В экспозиции {n2} машин прошлого века в рабочем состоянии.',
+    'Каршеринг расширил зону работы на пригороды|Тарифы для поездок за город останутся прежними.',
+    'Беспилотные такси начали тестировать в закрытом районе города|Испытания продлятся около полугода.',
+    'Автомобилисты получили приложение для оплаты парковки без регистрации|Сервис работает в {n2} городах.',
+    'Ремонт моста на выезде из города завершат на неделю раньше срока|Движение по всем полосам откроют до праздников.',
+  ],
+  space: [
+    'Орбитальная станция провела эксперимент с выращиванием растений|Через {n2} дней экипаж собрал первый урожай салата.',
+    'Космический телескоп сделал снимок далёкой туманности|Учёные уже изучают состав газа и пыли на снимке.',
+    'Запуск спутника связи перенесён на {n2} дней из-за погоды|Новая дата будет объявлена после проверки систем.',
+    'Инженеры испытали двигатель для будущей лунной миссии|Тест длился {n2}0 секунд и прошёл штатно.',
+    'Жители северных регионов увидели яркий болид|Очевидцы сообщили о вспышке и протяжном грохоте.',
+    'Школьники отправили эксперимент на орбиту в рамках образовательной программы|В проекте участвовали {n2} команд.',
+    'Марсоход прошёл очередной этап маршрута к древнему руслу|Дальше планируется бурение и анализ образцов.',
+    'Учёные уточнили расписание ближайшего метеорного потока|Пик активности наблюдателям обещают в ночные часы.',
+    'Новая ракета-носитель успешно прошла огневые испытания|Разработчики готовят первый пуск на следующий год.',
+    'На Луне решили построить тестовый посадочный модуль для школьных экспериментов|Проект пока на стадии эскиза.',
+  ],
+};
+const LANG = {
+  en: { n: ['World affairs','Technology','Science','Video games','Sports','The economy','Film & TV','Cars','Space'],
+        t: ['{T}: experts weigh in on this week’s biggest story','{T}: new report points to a steady shift','{T}: what to watch next'],
+        s: ['Analysts say the trend could continue into the new year.','More details are expected in the coming days.'] },
+  de: { n: ['Weltgeschehen','Technologie','Wissenschaft','Videospiele','Sport','Wirtschaft','Film & TV','Auto','Raumfahrt'],
+        t: ['{T}: Experten ordnen die wichtigste Meldung der Woche ein','{T}: Neuer Bericht zeigt einen stetigen Wandel','{T}: Was als Nächstes wichtig wird'],
+        s: ['Analysten halten es für möglich, dass sich der Trend im neuen Jahr fortsetzt.','Weitere Details werden in den kommenden Tagen erwartet.'] },
+  fr: { n: ['Actualité internationale','Technologie','Science','Jeux vidéo','Sport','Économie','Cinéma et séries','Automobile','Espace'],
+        t: ['{T} : des experts commentent l’actualité marquante de la semaine','{T} : un nouveau rapport montre un changement régulier','{T} : ce qu’il faut suivre ensuite'],
+        s: ['Selon les analystes, la tendance pourrait se poursuivre l’an prochain.','Plus de détails sont attendus dans les prochains jours.'] },
+  es: { n: ['Actualidad internacional','Tecnología','Ciencia','Videojuegos','Deportes','Economía','Cine y series','Motor','Espacio'],
+        t: ['{T}: expertos analizan la noticia más importante de la semana','{T}: un nuevo informe muestra un cambio constante','{T}: qué esperar en las próximas semanas'],
+        s: ['Los analistas creen que la tendencia podría continuar el próximo año.','Se esperan más detalles en los próximos días.'] },
+  it: { n: ['Mondo','Tecnologia','Scienza','Videogiochi','Sport','Economia','Cinema e serie','Auto','Spazio'],
+        t: ['{T}: gli esperti commentano la notizia più importante della settimana','{T}: un nuovo rapporto mostra un cambiamento costante','{T}: cosa aspettarsi nelle prossime settimane'],
+        s: ['Secondo gli analisti la tendenza potrebbe proseguire nel nuovo anno.','Maggiori dettagli sono attesi nei prossimi giorni.'] },
+  tr: { n: ['Dünya','Teknoloji','Bilim','Video oyunları','Spor','Ekonomi','Film ve dizi','Otomobil','Uzay'],
+        t: ['{T}: Uzmanlar haftanın en önemli gelişmesini değerlendirdi','{T}: Yeni rapor istikrarlı bir değişime işaret ediyor','{T}: Önümüzdeki haftalarda neler bekleniyor'],
+        s: ['Analistlere göre bu eğilim yeni yılda da sürebilir.','Ayrıntıların önümüzdeki günlerde açıklanması bekleniyor.'] },
+  uk: { n: ['Світ','Технології','Наука','Відеоігри','Спорт','Економіка','Кіно та серіали','Авто','Космос'],
+        t: ['{T}: експерти прокоментували головну новину тижня','{T}: новий звіт показує стійку зміну тенденцій','{T}: чого очікувати найближчими тижнями'],
+        s: ['За оцінками аналітиків, тенденція може тривати й у новому році.','Більше подробиць очікується найближчими днями.'] },
+  ja: { n: ['世界情勢','テクノロジー','科学','ゲーム','スポーツ','経済','映画・ドラマ','自動車','宇宙'],
+        t: ['{T}：専門家が今週の注目ニュースを解説','{T}：新たな動きに関する最新レポート','{T}：今後の注目ポイントを整理'],
+        s: ['アナリストは、この傾向が年明けも続く可能性があると指摘している。','詳細は今後数日中に発表される見通し。'] },
+  zh: { n: ['国际动态','科技','科学','电子游戏','体育','经济','影视','汽车','航天'],
+        t: ['{T}：专家点评本周最受关注的消息','{T}：最新报告显示出稳定的变化趋势','{T}：接下来值得关注的看点'],
+        s: ['分析人士认为这一趋势可能延续到新年。','更多细节预计将在未来几天公布。'] },
+};
+const FOREIGN_TOPIC_IDX = { world: 0, tech: 1, science: 2, games: 3, sport: 4, finance: 5, kino: 6, auto: 7, space: 8, russia: 0 };
+
+/* ---------- детерминированный генератор ---------- */
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function fill(str, r) {
+  return str.replace(/\{(\w+)\}/g, (_, k) => {
+    switch (k) {
+      case 'n': return 3 + Math.floor(r() * 47);
+      case 'n2': return 4 + Math.floor(r() * 14);
+      case 'p': return 3 + Math.floor(r() * 38);
+      case 'k': return (2 + Math.floor(r() * 7)) * 1000;
+      case 't': return 3 + Math.floor(r() * 22);
+      case 'l': return (3.8 + r() * 3.1).toFixed(1).replace('.', ',');
+      case 'w': return CITIES_W[Math.floor(r() * CITIES_W.length)];
+      case 'c': return CITIES_R[Math.floor(r() * CITIES_R.length)];
+      default: return '';
+    }
+  });
+}
+function perm(len, seed) { const a = [...Array(len).keys()], r = rng(seed); for (let i = len - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* Источники пары (регион, тема). Для ru: 3 источника (RSS + Яндекс + Google), для остальных: один (Google News). */
+function sourcesFor(region, topic) {
+  if (region === 'ru') return SRC_RU[topic].map((name, i) => ({ name, domain: `${topic}${i}.demo.example`, slot: [260, 330, 410][i], phase: [20, 95, 170][i] }));
+  const name = SRC_FOREIGN[region];
+  return [{ name, domain: `${region}.demo.example`, slot: 200, phase: 60 }];
+}
+/* Новости пары на момент `at`. failed — индексы источников, которые «не ответили». */
+function genNews(region, topic, at, failed = []) {
+  const srcs = sourcesFor(region, topic), out = [];
+  const lang = REGIONS[region].lang, pool = POOL[topic];
+  const pr = perm(pool.length, hash(region + topic));
+  srcs.forEach((src, si) => {
+    if (failed.includes(si)) return;
+    const slotMs = src.slot * 60000, phaseMs = src.phase * 60000;
+    const nMax = Math.floor((at - phaseMs) / slotMs);
+    for (let n = nMax, got = 0; got < 9 && n > nMax - 40; n--) {
+      const r = rng(hash(`${region}|${topic}|${si}|${n}`));
+      const pub = n * slotMs + phaseMs + Math.floor(r() * slotMs * 0.55);
+      if (pub > at) continue;
+      got++;
+      let title, summary;
+      if (lang === 'ru') {
+        const [t, s] = pool[pr[((n * srcs.length + si) % pool.length + pool.length) % pool.length]].split('|');
+        title = fill(t, r); summary = fill(s, r);
+      } else {
+        const L = LANG[lang], T = L.n[FOREIGN_TOPIC_IDX[topic]];
+        title = L.t[Math.abs(n + si) % 3].replace('{T}', T); summary = L.s[Math.abs(n) % 2];
       }
-      function glitch(){
-        document.body.classList.remove('glitch'); void document.body.offsetWidth; document.body.classList.add('glitch');
-      }
-      function toast(title,message){
-        const el=document.createElement('div');el.className='toast';
-        const b=document.createElement('b');b.textContent=title;
-        const span=document.createElement('span');span.textContent=message;
-        el.append(b,span);toasts.appendChild(el);
-        setTimeout(()=>el.remove(),4300);
-        glitch();
-      }
-      function fail(){
-        const [title,message]=pick();
-        addLog('ERROR',message);
-        toast(title,message);
-        topStatus.textContent=Math.random()>.5?'СВЯЗЬ ОТСУТСТВУЕТ':'СЕРВЕР НЕ ОТВЕЧАЕТ';
-      }
-      document.getElementById('join-form').addEventListener('submit',e=>{
-        e.preventDefault();
-        const nick=document.getElementById('nickname').value.trim();
-        const btn=document.getElementById('join-btn');
-        if(!nick){joinError.textContent='ОШИБКА: поле никнейма пустое. Хотя это ничего не меняет.';toast('НЕУДАЧА','Сначала введите никнейм. Потом всё равно будет ошибка.');return;}
-        btn.disabled=true;btn.textContent='СВЯЗЬ С ДИСПЕТЧЕРОМ...';joinError.textContent='Проверка ника: 12%';
-        let step=0;const messages=['Проверяем никнейм...','Ищем свободный вагон...','Подключаемся к локомотиву...','Получаем ответ сервера...'];
-        const timer=setInterval(()=>{
-          joinError.textContent=messages[Math.min(step,messages.length-1)];step++;
-          if(step>=4){clearInterval(timer);btn.disabled=false;btn.textContent='ЗАПРОСИТЬ МЕСТО В ПАРОВОЗИКЕ ↗';joinError.textContent='ОТКАЗ: сервер вернул статус 418 I_AM_A_TEAPOT. Посадка отменена.';fail();}
-        },650);
-      });
-      document.getElementById('refresh-btn').addEventListener('click',()=>{
-        addLog('INFO','запущена проверка соединения');
-        toast('ПРОВЕРКА ЗАВЕРШЕНА','Соединение отсутствует. Проверка тоже завершилась с ошибкой.');
-        percent.textContent=['0%','NaN%','503%','∞%'][Math.floor(Math.random()*4)];
-      });
-      document.getElementById('help-btn').addEventListener('click',()=>{
-        addLog('WARN','вызов диспетчера отклонён');
-        toast('ДИСПЕТЧЕР НЕ НАЙДЕН','Диспетчер сейчас занят тем, что не работает.');
-      });
-      setInterval(fail, 6500);
-      setInterval(()=>{if(Math.random()>.45){const [title,message]=pick();addLog('FATAL',message);}},3900);
-      setTimeout(()=>toast('СИСТЕМНОЕ УВЕДОМЛЕНИЕ','Добро пожаловать! Сразу предупреждаем: сайт не работает.'),1200);
-      setInterval(()=>{percent.textContent=['13%','0%','NaN%','503%','∞%'][Math.floor(Math.random()*5)];},1800);
+      out.push({ title, summary, url: `https://${src.domain}/n/${hash(`${region}${topic}${si}${n}`).toString(36)}`, source: src.name, date: pub, _t: topic });
+    }
+  });
+  out.sort((a, b) => b.date - a.date);
+  return out;
+}
+const SEARCH_STEMS = [['космос','space'],['космич','space'],['спорт','sport'],['техн','tech'],['игр','games'],['кино','kino'],['фильм','kino'],['сериал','kino'],['авто','auto'],['машин','auto'],['науч','science'],['наук','science'],['эконом','finance'],['финанс','finance'],['мир','world'],['росси','russia']];
+const SEARCH_TPL = ['Всё, что известно о теме «{q}»: главное за сутки','Эксперты прокомментировали новые данные по теме «{q}»','«{q}»: что изменилось за последнюю неделю','Почему тема «{q}» снова в центре внимания','Подборка материалов: «{q}» — свежие мнения и факты','Интервью недели: специалисты о теме «{q}»','Читатели задают вопросы о теме «{q}»: отвечаем'];
+function genSearch(region, q, at) {
+  const ql = q.toLowerCase();
+  if (/^[^\p{L}]+$/u.test(ql) || /(asdf|qwer|zzz|йцук|ыыы|xxxx)/.test(ql)) return [];
+  const lang = REGIONS[region].lang;
+  const hit = SEARCH_STEMS.find(([s]) => ql.includes(s));
+  if (hit && lang === 'ru' && !(hit[1] === 'russia' && region !== 'ru')) return genNews(region === 'ru' ? 'ru' : region, hit[1] === 'russia' && region !== 'ru' ? 'world' : hit[1], at).slice(0, 8);
+  const out = [], slot = 150 * 60000;
+  for (let n = Math.floor(at / slot), got = 0; got < 8 && n > Math.floor(at / slot) - 30; n--) {
+    const r = rng(hash(`s|${region}|${ql}|${n}`)); const pub = n * slot + Math.floor(r() * slot * 0.8);
+    if (pub > at) continue; got++;
+    let title, summary;
+    if (lang === 'ru') { title = SEARCH_TPL[(n + hash(ql)) % SEARCH_TPL.length].replace('{q}', q); summary = 'Свежие материалы по вашему запросу: факты, комментарии и мнения участников обсуждения.'; }
+    else { const L = LANG[lang]; title = L.t[Math.abs(n) % 3].replace('{T}', q); summary = L.s[Math.abs(n) % 2]; }
+    out.push({ title, summary, url: `https://search.demo.example/${hash(region + ql + n).toString(36)}`, source: SRC_FOREIGN[region] || 'Поиск-Вестник', date: pub, _t: hit ? hit[1] : 'world' });
+  }
+  return out.sort((a, b) => b.date - a.date);
+}
+
+/* ---------- БД (db.py) ---------- */
+const DB = {
+  subs: new Set(), regions: new Set(), votes: [], seen: new Map(), saved: [], digestHour: -1, lastDigest: null, exists: false,
+  ensureUser() { this.exists = true; if (!this.regions.size) this.regions.add('ru'); },
+  getSubs() { return [...this.subs].sort(); },
+  getRegions() { return [...this.regions].sort(); },
+  toggleSub(t) { this.ensureUser(); if (this.subs.has(t)) { this.subs.delete(t); return false; } this.subs.add(t); return true; },
+  toggleRegion(r) { this.ensureUser(); if (this.regions.has(r)) { if (this.regions.size <= 1) return null; this.regions.delete(r); return false; } this.regions.add(r); return true; },
+  addVote(topic, d) { if (topic) this.votes.push({ topic, d }); },
+  getWeights() { const s = {}; this.votes.forEach(v => s[v.topic] = (s[v.topic] || 0) + v.d); const w = {}; for (const k in s) w[k] = Math.min(3, Math.max(.2, 1 + .25 * s[k])); return w; },
+  markSeen(url) { if (url && !this.seen.has(url)) this.seen.set(url, CLOCK.now); },
+  pruneSeen(days = 7) { for (const [u, t] of this.seen) if (t < CLOCK.now - days * DAY) this.seen.delete(u); },
+  addSaved(url, title) { if (!this.saved.some(s => s.url === url)) this.saved.push({ url, title, ts: CLOCK.now }); },
+  getSaved(limit = 10) { return [...this.saved].reverse().slice(0, limit).map(s => [s.title, s.url]); },
+  activePairs() { const o = []; if (!this.subs.size) return o; this.getRegions().forEach(r => this.getSubs().forEach(t => o.push([r, t]))); return o; },
+};
+/* ---------- кэш (cache.py) ---------- */
+const CACHE = new Map();
+const cacheGet = k => { const e = CACHE.get(k); if (!e) return null; if (e.exp <= CLOCK.now) { CACHE.delete(k); return null; } return e; };
+const cacheSet = (k, v, ttl) => CACHE.set(k, { v, exp: CLOCK.now + ttl * 1000, ttl, at: CLOCK.now });
+
+/* ---------- окружение демо ---------- */
+const ENV = { net: 'ok', warm: true };
+const LOG = [];
+function log(kind, text) { LOG.unshift({ t: CLOCK.now, kind, text }); if (LOG.length > 80) LOG.pop(); scheduleInspect(); }
+
+/* ---------- сеть источников (sources.py) ---------- */
+const pairLock = new Map();
+function failedSources(region, topic, salt) {
+  if (ENV.net !== 'err') return [];
+  const srcs = sourcesFor(region, topic), r = rng(hash(`f|${region}|${topic}|${salt}`));
+  return srcs.map((_, i) => i).filter(() => r() < 0.45);
+}
+function netDelay() {
+  const r = Math.random();
+  if (ENV.net === 'slow') return r < 0.4 ? 11000 + r * 8000 : 1200 + r * 4000;
+  return 500 + r * 2800;
+}
+const Fetcher = {
+  async getNews(region, topic, tok) {
+    const key = `news:${region}:${topic}`;
+    let hit = cacheGet(key);
+    if (hit) { await sleep(40 + Math.random() * 90); return genNews(region, topic, hit.v.at, hit.v.failed); }
+    if (pairLock.has(key)) { await pairLock.get(key); hit = cacheGet(key); if (hit) return genNews(region, topic, hit.v.at, hit.v.failed); }
+    const job = (async () => {
+      await sleep(netDelay());
+      if (tok && tok.cancelled) throw new Error('cancelled');
+      const at = CLOCK.now, failed = failedSources(region, topic, Math.floor(at / 600000));
+      failed.forEach(i => log('warn', `Источник для ${region}/${topic} не ответил: ${sourcesFor(region, topic)[i].name} (HTTP 429)`));
+      const items = genNews(region, topic, at, failed);
+      cacheSet(key, { at, failed }, items.length ? S.cacheTtl : 60);
+      return items;
     })();
-  </script>
+    pairLock.set(key, job.catch(() => {}));
+    try { return await job; } finally { pairLock.delete(key); }
+  },
+  refreshInstant(region, topic) {   // прогрев и дайджест: без задержек
+    const at = CLOCK.now, failed = failedSources(region, topic, Math.floor(at / 600000));
+    const items = genNews(region, topic, at, failed);
+    cacheSet(`news:${region}:${topic}`, { at, failed }, items.length ? S.cacheTtl : 60);
+    return items;
+  },
+  async searchRegion(region, q) {
+    const key = `search:${region}:${q.toLowerCase()}`, hit = cacheGet(key);
+    if (hit) return hit.v;
+    await sleep(500 + Math.random() * 700);
+    const items = genSearch(region, q, CLOCK.now);
+    cacheSet(key, items, 300);
+    return items;
+  },
+};
+
+/* ---------- сборка ленты (feed.py) ---------- */
+function pairsFor() {
+  const o = [];
+  DB.getRegions().forEach(r => DB.getSubs().forEach(t => { if (RU_ONLY.includes(t) && r !== 'ru') return; o.push([r, t]); }));
+  return o;
+}
+function withTimeout(promise, ms, tok) {
+  return new Promise((res, rej) => {
+    const id = setTimeout(() => { tok.cancelled = true; const e = new Error('timeout'); e.timeout = true; rej(e); }, ms);
+    promise.then(v => { clearTimeout(id); res(v); }, e => { clearTimeout(id); rej(e); });
+  });
+}
+const FeedBuilder = {
+  async build(progress, instant = false) {
+    const pairs = pairsFor();
+    if (progress) await progress.start(pairs.length);
+    const results = new Map(), t0 = performance.now(), deadline = S.deadlineSec * 1000;
+    await Promise.all(pairs.map(async ([region, topic]) => {
+      const key = `${region}:${topic}`, cached = !!cacheGet(`news:${region}:${topic}`);
+      if (progress) progress.begin(region, topic);
+      try {
+        let items;
+        if (instant) { items = cacheGet(`news:${region}:${topic}`) ? await Fetcher.getNews(region, topic) : Fetcher.refreshInstant(region, topic); }
+        else {
+          const remain = deadline - (performance.now() - t0);
+          if (remain <= 0) { const e = new Error('timeout'); e.timeout = true; throw e; }
+          const tok = { cancelled: false };
+          items = await withTimeout(Fetcher.getNews(region, topic, tok), remain, tok);
+        }
+        results.set(key, items);
+        if (progress) progress.finish(region, topic, items.length, { cached });
+      } catch (e) {
+        if (e.timeout) { log('warn', `Сбор ${region}/${topic}: не успел до дедлайна`); progress && progress.finish(region, topic, 0, { error: 'не успел ⏱' }); }
+        else progress && progress.finish(region, topic, 0, { error: esc(e.message).slice(0, 40) });
+      }
+    }));
+    const weights = DB.getWeights(), seen = DB.seen, now = CLOCK.now, used = new Set(), scored = [];
+    pairs.forEach(([region, topic]) => {
+      const w = weights[topic] ?? 1;
+      (results.get(`${region}:${topic}`) || []).forEach(it => {
+        if (seen.has(it.url) || used.has(it.url)) return;
+        used.add(it.url);
+        const age = Math.max(0, (now - it.date) / 3600000);
+        scored.push([w / (1 + age / 12), { ...it, topic, region }]);
+      });
+    });
+    scored.sort((a, b) => b[0] - a[0]);
+    const items = scored.map(r => r[1]);
+    if (progress) await progress.finalize(items.length);
+    return items;
+  },
+  store(items) { cacheSet(`feed:${S.uid}`, items, 3600); },
+  load() { const e = cacheGet(`feed:${S.uid}`); return e ? e.v : []; },
+};
+
+/* ---------- текст карточек (text.py) ---------- */
+const cleanTitle = t => String(t || '').replace(/([\w\-])\1{2,}/gu, '$1$1').replace(/\s+/g, ' ').trim();
+function renderCard(item) {
+  let card = `📰 <b>${esc(cleanTitle(item.title))}</b>\n`;
+  if (item.summary) card += `\n${esc(item.summary)}\n`;
+  const source = esc(item.source) || 'источник неизвестен', stamp = item.date ? fmtDT(item.date) : '';
+  let meta = `${source} • ${stamp}`.replace(/^[ •]+|[ •]+$/g, '');
+  if (item.region && REGIONS[item.region] && item.region !== 'ru') meta += ' • ' + REGIONS[item.region].name;
+  return card + `\n<i>${meta}</i>\n\n<a href="${esc(item.url)}">Читать полностью →</a>`;
+}
+const renderSaved = rows => '⭐ <b>Сохранённое</b>\n\n' + rows.map(([t, u]) => `• <a href="${esc(u)}">${esc(t)}</a>`).join('\n');
+const previewOf = item => ({ site: item.source, title: cleanTitle(item.title), desc: item.summary, topic: item._t || item.topic || 'world' });
+
+/* =====================================================================
+   Эмулятор Telegram: сообщения, клавиатуры, отправка
+   ===================================================================== */
+const MSGS = new Map(); let MID = 0, ACTIVE = 0, lastDay = null;
+const msgsEl = $('#msgs'), toastEl = $('#toast');
+const checks = '<svg viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7M6 8l1 1 7-8"/></svg>';
+
+function linkify(html) { return html.replace(/(^|[\s(])(\/[a-z]{3,12})(?=[\s.,;:)!?]|$)/g, '$1<span class="cmd" data-cmd="$2">$2</span>'); }
+function kbHtml(kb) { return kb ? `<div class="kb">${kb.map((row, ri) => `<div class="kbr">${row.map((b, bi) => `<button class="kbb" data-r="${ri}" data-b="${bi}">${esc(b.text)}</button>`).join('')}</div>`).join('')}</div>` : ''; }
+function renderMsg(m) {
+  let row = m.el;
+  if (!row) { row = m.el = document.createElement('div'); row.dataset.id = m.id; }
+  row.className = 'row ' + (m.from === 'bot' ? 'in' : 'out');
+  const pv = m.preview ? (() => { const p = m.preview, T = TOPICS[p.topic] || TOPICS.world; return `<a class="pv" href="#" style="--pv:hsl(${T.hue} 70% 55%)"><div class="site">${esc(p.site)}</div><div class="pt">${esc(p.title)}</div><div class="pd">${esc(p.desc)}</div><div class="art" style="--h:${T.hue}"><span>${T.ico}</span><em>демо</em></div></a>`; })() : '';
+  const meta = `<span class="meta">${m.edited ? '<span class="ed">изменено</span>' : ''}${hm(m.time)}${m.from === 'user' ? checks : ''}</span>`;
+  const wide = m.kb && m.kb.some(r => r.length > 1) && m.kb.length > 2;
+  row.innerHTML = `<div class="mw${wide ? ' wide' : ''}"><div class="bub">${pv}${m.from === 'bot' ? linkify(m.html) : esc(m.html)}${meta}</div>${kbHtml(m.kb)}</div>`;
+  return row;
+}
+function addMsg(m) {
+  m.id = ++MID; m.time = m.time ?? CLOCK.now; MSGS.set(m.id, m);
+  const empty = $('.empty', msgsEl); if (empty) empty.remove();
+  const d = isoDay(m.time);
+  if (lastDay !== d) { const s = document.createElement('div'); s.className = 'dsep'; s.textContent = dayLabel(m.time); msgsEl.appendChild(s); lastDay = d; }
+  msgsEl.appendChild(renderMsg(m));
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  updateBar();
+  return m;
+}
+function editMsg(id, patch) { const m = MSGS.get(id); if (!m) return; Object.assign(m, patch); if ('html' in patch) m.edited = true; renderMsg(m); }
+let toastT; function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2300); }
+
+/* bot / sender */
+const Bot = {
+  sendMessage(html, opts = {}) { return addMsg({ from: 'bot', html, kb: opts.kb || null, preview: opts.preview || null, time: opts.time }); },
+  editText(id, html, kb) { editMsg(id, kb !== undefined ? { html, kb } : { html }); },
+  editMarkup(id, kb) { editMsg(id, { kb }); },
+};
+const Sender = {
+  q: [], busy: false,
+  send(html, opts = {}) { this.q.push({ html, opts: { ...opts, time: CLOCK.now } }); this.pump(); },
+  async pump() {
+    if (this.busy) return; this.busy = true;
+    while (this.q.length) { const j = this.q.shift(); await sleep(j.opts.preview ? 380 : 260); Bot.sendMessage(j.html, j.opts); }
+    this.busy = false;
+  },
+  get pending() { return this.q.length + (this.busy ? 1 : 0); },
+};
+
+/* прогресс сборки (progress.py) */
+class Progress {
+  constructor() { this.total = 0; this.done = 0; this.cached = 0; this.loaded = 0; this.failed = 0; this.current = new Map(); this.last = ''; this.msgId = null; this.dirty = false; this.timer = null; }
+  async start(total) { this.total = total; const m = Bot.sendMessage(this.text()); this.msgId = m.id; this.timer = setInterval(() => { if (this.dirty && this.msgId) { this.dirty = false; Bot.editText(this.msgId, this.text()); } }, 1300); }
+  begin(r, t) { this.current.set(r + ':' + t, [r, t]); this.dirty = true; }
+  finish(r, t, count, { cached = false, error = null } = {}) {
+    this.current.delete(r + ':' + t); this.done++;
+    if (error) { this.failed++; this.last = `⚠️ ${REGIONS[r].name} ${TOPICS[t].name} — ${error}`; }
+    else { cached ? this.cached++ : this.loaded++; this.last = `✅ ${REGIONS[r].name} ${TOPICS[t].name} — ${count} новостей` + (cached ? ' ⚡' : ''); }
+    this.dirty = true;
+  }
+  bar() { const size = 10, f = this.total ? Math.floor(size * this.done / this.total) : size; return '▓'.repeat(f) + '░'.repeat(size - f); }
+  text() {
+    const L = ['🔎 <b>Собираю твою ленту…</b>', '', `${this.bar()} ${this.done}/${this.total}`, `⚡ кэш: ${this.cached} • 🌐 загружено: ${this.loaded} • ⚠️ пропущено: ${this.failed}`];
+    if (this.current.size) { L.push('', '⏳ <b>Сейчас качаю:</b>'); [...this.current.values()].slice(0, 3).forEach(([r, t]) => L.push(`${REGIONS[r].name} • ${TOPICS[t].name}`)); if (this.current.size > 3) L.push(`…и ещё ${this.current.size - 3}`); }
+    if (this.last) L.push('', this.last);
+    return L.join('\n');
+  }
+  async finalize(n) {
+    clearInterval(this.timer);
+    if (this.msgId) Bot.editText(this.msgId, `✅ <b>Готово!</b> ${this.bar()} ${this.done}/${this.total}\n📦 ${n} новостей • ⚡ ${this.cached} из кэша • 🌐 ${this.loaded} загружено • ⚠️ ${this.failed} пропущено\n\nОтправляю карточки 👇`);
+  }
+}
+
+/* клавиатуры (keyboards.py). Callback-префиксы topic:/region: совпадают с обработчиками. */
+function gridKb(keys, labels, prefix) { const rows = []; let row = []; keys.forEach(k => { row.push({ text: labels[k], data: prefix + k }); if (row.length === 2) { rows.push(row); row = []; } }); if (row.length) rows.push(row); return rows; }
+function topicsKb() { const s = DB.subs, l = {}; for (const k in TOPICS) l[k] = (s.has(k) ? '✅ ' : '') + TOPICS[k].name; return [...gridKb(Object.keys(TOPICS), l, 'topic:'), [{ text: '📰 Открыть ленту', data: 'open_feed' }]]; }
+function regionsKb() { const s = DB.regions, l = {}; for (const k in REGIONS) l[k] = (s.has(k) ? '✅ ' : '') + REGIONS[k].name; return [...gridKb(Object.keys(REGIONS), l, 'region:'), [{ text: '⚙️ Назад', data: 'set:back' }, { text: '📰 Лента', data: 'open_feed' }]]; }
+const settingsKb = () => [[{ text: '🌍 Регионы новостей', data: 'set:regions' }], [{ text: '🧹 Сбросить историю ленты', data: 'set:seen' }], [{ text: '♻️ Сбросить оценки 👍👎', data: 'set:votes' }]];
+
+/* ---------- хендлеры (handlers.py) ---------- */
+const settingsText = () => { const hour = DB.digestHour; return `⚙️ <b>Настройки Lire News</b>\n\n🌍 Регионы: ${DB.getRegions().map(r => REGIONS[r].name).join(', ')}\n🎯 Темы: /topics\n☀️ Дайджест: ${hour < 0 ? 'выключен' : `в ${hour}:00`} (/digest 8 — включить, /digest off — выключить)`; };
+const H = {
+  start() { DB.ensureUser(); Sender.send(`👋 Привет! Я <b>Lire News Bot v${S.version}</b> — твой Google Discover в Telegram.\n\n🗞 Источники: RSS сайтов + Яндекс.Новости + Google News + Bing\n1️⃣ Выбери интересы — соберу персональную ленту\n2️⃣ /regions — добавь страны (можно без России 😉)\n3️⃣ Оценивай 👍/👎 — лента подстроится под тебя\n4️⃣ Просто напиши тему — найду свежие новости\n\nТвои интересы:`, { kb: topicsKb() }); },
+  topics() { DB.ensureUser(); Sender.send('🎯 Твои интересы (нажимай, чтобы вкл/выкл):', { kb: topicsKb() }); },
+  regions() { DB.ensureUser(); Sender.send('🌍 Отметь регионы — новости будут из них (Россия по умолчанию):', { kb: regionsKb() }); },
+  settings() { DB.ensureUser(); Sender.send(settingsText(), { kb: settingsKb() }); },
+  async openFeed() {
+    DB.ensureUser();
+    if (!DB.subs.size) { Sender.send('Сначала выбери интересы 👇', { kb: topicsKb() }); return; }
+    const progress = new Progress(), items = await FeedBuilder.build(progress);
+    FeedBuilder.store(items);
+    log('ok', `Лента собрана: ${items.length} новостей`);
+    if (!items.length) { Sender.send('Всё уже прочитано 😎 Жми /feed позже — подвезу свежее.'); return; }
+    sendPage(0);
+  },
+  async trend() {
+    DB.ensureUser(); Sender.send('🔥 Смотрю, что сейчас горячее…');
+    const pairs = DB.getRegions().flatMap(r => TREND_TOPICS.map(t => [r, t]));
+    const lists = await Promise.all(pairs.map(([r, t]) => Fetcher.getNews(r, t, { cancelled: false }).catch(e => e)));
+    const items = [], seen = new Set();
+    pairs.forEach(([r], i) => { if (lists[i] instanceof Error) return; lists[i].forEach(it => { if (!seen.has(it.url)) { seen.add(it.url); items.push({ ...it, region: r }); } }); });
+    items.sort((a, b) => b.date - a.date);
+    if (!items.length) { Sender.send('Не удалось собрать тренды 😔 Попробуй позже.'); return; }
+    items.slice(0, 5).forEach(it => Sender.send(renderCard(it), { preview: previewOf(it) }));
+  },
+  async search(query) {
+    query = query.trim();
+    if (!query) { Sender.send('Напиши запрос: <code>/search космос</code> или просто сообщением 🙂'); return; }
+    DB.ensureUser(); Sender.send(`🔍 Ищу «${esc(query)}» по твоим регионам…`);
+    const regions = DB.getRegions();
+    const lists = await Promise.all(regions.map(r => Fetcher.searchRegion(r, query).catch(e => e)));
+    let items = [], seen = new Set();
+    regions.forEach((r, i) => { if (lists[i] instanceof Error) return; lists[i].forEach(it => { if (!seen.has(it.url)) { seen.add(it.url); items.push({ ...it, region: r }); } }); });
+    items.sort((a, b) => b.date - a.date);
+    if (!items.length) { await sleep(500); log('ev', 'Поиск: запасной Bing News тоже пуст'); Sender.send('Ничего не нашлось 😔 Попробуй другой запрос.'); return; }
+    items.slice(0, 5).forEach(it => Sender.send(renderCard(it), { preview: previewOf(it) }));
+  },
+  saved() {
+    const rows = DB.getSaved(10);
+    if (!rows.length) { Sender.send('Пока пусто ⭐ Сохраняй статьи кнопкой ⭐ на карточках.'); return; }
+    Sender.send(renderSaved(rows), { kb: [[{ text: '🗑 Очистить', data: 'saved:clear' }]] });
+  },
+  digest(arg) {
+    DB.ensureUser(); arg = (arg || '').trim().toLowerCase(); let hour;
+    if (['off', 'выкл', 'нет'].includes(arg)) hour = -1;
+    else if (/^\d+$/.test(arg) && +arg >= 0 && +arg <= 23) hour = +arg;
+    else hour = DB.digestHour < 0 ? S.digestHour : -1;
+    DB.digestHour = hour;
+    Sender.send(hour >= 0 ? `☀️ Дайджест каждый день в ${hour}:00 ✅ (сменить: /digest 8, выключить: /digest off)` : 'Дайджест выключен ➖');
+    log('ev', hour >= 0 ? `Дайджест включён на ${hour}:00` : 'Дайджест выключен'); refreshButtons();
+  },
+  version() { Sender.send(`🤖 <b>Lire News Bot v${S.version}</b>\nНовое: Яндекс.Новости, Google News RSS по 14 регионам, Bing News, /settings и /regions, живой статус сборки ленты с дедлайном 45 с.\n\nKolyadual & Kirilldual in Runget Team`); },
+  help() { Sender.send('📰 /feed — персональная лента\n🎯 /topics — интересы\n🌍 /regions — страны новостей\n⚙️ /settings — настройки\n🔥 /trend — горячее сейчас\n⭐ /saved — закладки\n🔍 /search запрос — поиск (или просто напиши тему)\n☀️ /digest 8 — дайджест в 8:00 (off — выключить)\n🤖 /version — версия'); },
+};
+function sendPage(offset) {
+  const items = FeedBuilder.load(), chunk = items.slice(offset, offset + S.pageSize);
+  if (!chunk.length) { Sender.send('Лента устарела 🤷 Жми /feed — соберу заново.'); return; }
+  chunk.forEach((it, i) => {
+    const pos = offset + i, kb = [[{ text: '👍', data: `vu:${pos}` }, { text: '👎', data: `vd:${pos}` }, { text: '⭐', data: `sv:${pos}` }]];
+    const nxt = offset + S.pageSize;
+    if (i === chunk.length - 1 && nxt < items.length) kb.push([{ text: '⏭ Ещё новости', data: `feed:${nxt}` }]);
+    Sender.send(renderCard(it), { preview: previewOf(it), kb });
+    DB.markSeen(it.url);
+  });
+}
+async function onCallback(msg, data) {
+  const cb = { answer: t => t && toast(t) };
+  if (data === 'set:regions') { cb.answer(); Bot.editText(msg.id, '🌍 Отметь регионы новостей:', regionsKb()); }
+  else if (data === 'set:back') { cb.answer(); Bot.editText(msg.id, settingsText(), settingsKb()); }
+  else if (data === 'set:seen') { DB.seen.clear(); cb.answer('История очищена 🧹 — лента покажет всё заново'); }
+  else if (data === 'set:votes') { DB.votes = []; cb.answer('Оценки сброшены ♻️'); }
+  else if (data.startsWith('topic:')) {
+    const k = data.slice(6);
+    if (TOPICS[k]) { const added = DB.toggleSub(k); cb.answer(added ? 'Добавлено ✅' : 'Убрано ➖'); Bot.editMarkup(msg.id, topicsKb()); } else cb.answer('Неизвестная тема 🤷');
+  } else if (data.startsWith('region:')) {
+    const k = data.slice(7);
+    if (REGIONS[k]) { const r = DB.toggleRegion(k); if (r === null) { cb.answer('Это последний регион — убрать нельзя 🙂'); return; } cb.answer(r ? 'Регион добавлен ✅' : 'Регион убран ➖'); Bot.editMarkup(msg.id, regionsKb()); } else cb.answer('Неизвестный регион 🤷');
+  } else if (data === 'open_feed') { cb.answer(); await H.openFeed(); }
+  else if (data.startsWith('feed:')) { cb.answer(); Bot.editMarkup(msg.id, null); sendPage(parseInt(data.slice(5), 10) || 0); }
+  else if (/^(vu|vd|sv):/.test(data)) {
+    const [action, raw] = data.split(':'), items = FeedBuilder.load(), idx = parseInt(raw, 10);
+    if (!(idx >= 0) || idx >= items.length) { cb.answer('Карточка устарела 🤷'); return; }
+    const it = items[idx];
+    if (action === 'sv') { DB.addSaved(it.url, it.title); cb.answer('Сохранено ⭐ (/saved)'); }
+    else { DB.addVote(it.topic, action === 'vu' ? 1 : -1); cb.answer(action === 'vu' ? 'Учту 👍' : 'Буду показывать реже 👎'); }
+  } else if (data === 'saved:clear') { DB.saved = []; cb.answer('Очищено 🗑'); Bot.editText(msg.id, '⭐ Закладки пусты.', null); }
+}
+async function route(text) {
+  const m = /^\/([A-Za-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(text);
+  if (m) {
+    const c = m[1].toLowerCase(), a = m[2] || '';
+    const map = { start: H.start, topics: H.topics, regions: H.regions, settings: H.settings, feed: H.openFeed, trend: H.trend, saved: H.saved, version: H.version, help: H.help };
+    if (map[c]) return map[c]();
+    if (c === 'search') return H.search(a);
+    if (c === 'digest') return H.digest(a);
+    return;  // неизвестная команда: у бота нет обработчика
+  }
+  return H.search(text);
+}
+async function guarded(fn) { ACTIVE++; try { await fn(); } catch (e) { console.error(e); log('warn', 'Ошибка хендлера: ' + e.message); } finally { ACTIVE--; scheduleInspect(); } }
+function sendUser(text) { text = text.trim(); if (!text) return; addMsg({ from: 'user', html: text }); guarded(() => route(text)); }
+function pressKb(msg, data) { guarded(() => onCallback(msg, data)); }
+
+/* =====================================================================
+   Фоновые задачи и перемотка времени (app.py)
+   ===================================================================== */
+const BG = { nextWarm: START + 2000, busy: false };
+function nextDigestAt() {
+  if (!DB.exists || DB.digestHour < 0) return null;
+  const H0 = DB.digestHour, base = dayStart(CLOCK.now);
+  for (let k = 0; k < 3; k++) {
+    const d0 = base + k * DAY, ws = d0 + H0 * 3600000, we = ws + 3600000;
+    if (DB.lastDigest === isoDay(d0) || we <= CLOCK.now) continue;
+    return Math.max(ws + 5000, CLOCK.now + 1000);
+  }
+  return null;
+}
+async function runDigest(t) {
+  const today = isoDay(t);
+  log('ev', `Утренний дайджест: час ${DB.digestHour}:00`);
+  if (DB.subs.size) {
+    const items = await FeedBuilder.build(null, true);
+    if (items.length) { FeedBuilder.store(items); Sender.send('☀️ Доброе утро! Твоя персональная лента:'); sendPage(0); log('ok', `Дайджест отправлен: ${items.length} новостей в ленте`); }
+  }
+  DB.lastDigest = today;
+  while (Sender.pending) await sleep(120);
+}
+function runWarmup() {
+  const pairs = DB.activePairs();
+  if (ENV.warm) pairs.forEach(([r, t]) => Fetcher.refreshInstant(r, t));
+  DB.pruneSeen();
+  return ENV.warm ? pairs.length : 0;
+}
+let advChain = Promise.resolve(), ADV = 0;
+function advanceTo(target) { ADV++; advChain = advChain.then(() => advanceInner(target)).catch(e => console.error(e)).finally(() => { ADV--; }); return advChain; }
+async function advanceInner(target) {
+  if (target <= CLOCK.now) return;
+  let cycles = 0, pairsDone = 0, hadDigest = false;
+  for (;;) {
+    const dg = nextDigestAt(), w = BG.nextWarm;
+    const tw = w <= target ? w : Infinity, td = dg !== null && dg <= target ? dg : Infinity;
+    if (tw === Infinity && td === Infinity) break;
+    if (tw <= td) {
+      const step = S.refreshSecs * 1000, lim = Math.min(td, target), ahead = Math.floor((lim - tw) / step);
+      if (ahead > 2) { BG.nextWarm += (ahead - 1) * step; cycles += ahead - 1; continue; }   // длинный прыжок: промежуточные циклы дают тот же итог
+      CLOCK.now = Math.max(CLOCK.now, tw); pairsDone += runWarmup(); cycles++; BG.nextWarm += step;
+    }
+    else { CLOCK.now = Math.max(CLOCK.now, td); hadDigest = true; await runDigest(td); }
+  }
+  CLOCK.now = target;
+  if (cycles) log('ev', `Прогрев кэша: ${cycles} ${cycles === 1 ? 'цикл' : 'циклов'}${ENV.warm ? `, обновлено пар: ${pairsDone}` : ', выключен'}`);
+  renderClock(); scheduleInspect();
+}
+
+/* =====================================================================
+   Интерфейс: поле ввода, меню, пульт
+   ===================================================================== */
+const bar = $('#bar');
+let barMode = '';
+function updateBar() {
+  const mode = MSGS.size === 0 ? 'start' : 'input';
+  if (mode === barMode) return; barMode = mode;
+  if (mode === 'start') { bar.innerHTML = '<button class="startbtn" id="startBtn">ЗАПУСТИТЬ</button>'; $('#startBtn').onclick = () => sendUser('/start'); return; }
+  bar.innerHTML = `<div class="cmdlist" id="cmdlist" hidden></div>
+    <form id="form" autocomplete="off">
+      <button type="button" class="ib menu" id="menuBtn" aria-label="Меню команд"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Меню</button>
+      <textarea id="inp" rows="1" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+      <button type="button" class="ib" id="attachBtn" aria-label="Прикрепить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-9 9a1.8 1.8 0 01-2.6-2.6l8.4-8.4"/></svg></button>
+      <button type="submit" class="ib" id="sendBtn" aria-label="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="micIc"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+    </form>`;
+  const inp = $('#inp'), list = $('#cmdlist'), form = $('#form');
+  const syncIcon = () => {
+    const has = inp.value.trim().length > 0, b = $('#sendBtn');
+    b.classList.toggle('send', has);
+    b.innerHTML = has ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.6a1 1 0 000-1.8L3.4 3.4a.8.8 0 00-1.1.9L3.9 10l9 2-9 2-1.6 5.5a.8.8 0 001.1.9z"/></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+    inp.style.height = '38px'; inp.style.height = Math.min(110, inp.scrollHeight) + 'px';
+    const v = inp.value;
+    if (v.startsWith('/') && !v.includes(' ')) { const f = COMMANDS.filter(([c]) => c.startsWith(v.slice(1).toLowerCase())); list.innerHTML = f.map(([c, d]) => `<button type="button" data-c="${c}"><span class="c">/${c}</span><span class="d">${esc(d)}</span></button>`).join(''); list.hidden = !f.length; }
+    else list.hidden = true;
+  };
+  inp.addEventListener('input', syncIcon);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  form.addEventListener('submit', e => { e.preventDefault(); const v = inp.value; if (!v.trim()) { toast('Голосовые сообщения отключены в демо'); return; } inp.value = ''; syncIcon(); sendUser(v); });
+  list.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; list.hidden = true; if (c === 'search') { inp.value = '/search '; inp.focus(); syncIcon(); } else { inp.value = ''; syncIcon(); sendUser('/' + c); } });
+  $('#menuBtn').onclick = () => { const open = !list.hidden && !inp.value; if (open) { list.hidden = true; return; } list.innerHTML = COMMANDS.map(([c, d]) => `<button type="button" data-c="${c}"><span class="c">/${c}</span><span class="d">${esc(d)}</span></button>`).join(''); list.hidden = false; };
+  $('#attachBtn').onclick = () => toast('Вложения отключены в демо');
+}
+msgsEl.addEventListener('click', e => {
+  const kb = e.target.closest('.kbb');
+  if (kb) { const row = kb.closest('.row'), m = MSGS.get(+row.dataset.id), b = m.kb[+kb.dataset.r][+kb.dataset.b]; kb.classList.add('pressed'); setTimeout(() => kb.classList.remove('pressed'), 220); pressKb(m, b.data); return; }
+  const c = e.target.closest('.cmd'); if (c) { sendUser(c.dataset.cmd); return; }
+  const a = e.target.closest('a'); if (a) { e.preventDefault(); toast('Демо: внешние ссылки отключены, выйти из чата нельзя'); }
+});
+$('#backBtn').onclick = () => toast('Демо: выйти из чата нельзя');
+document.querySelectorAll('[data-stub]').forEach(b => b.onclick = () => toast(b.dataset.stub));
+function renderEmpty() {
+  msgsEl.innerHTML = `<div class="empty"><div class="ava">L</div><h3>Lire News</h3><p>Телеграм-бот, который собирает персональную новостную ленту из RSS, Google News, Яндекс.Новостей и Bing с учётом ваших оценок.</p></div>`;
+}
+
+/* ---------- пульт ---------- */
+const QUICK = ['/start', '/feed', '/trend', '/saved', '/topics', '/regions', '/settings', '/digest 9', '/digest off', '/search космос', 'спорт', 'qwerty', '/version', '/help'];
+$('#quick').innerHTML = QUICK.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+$('#quick').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { sendUser(b.dataset.q); closePanel(); } });
+$('#stepBtns').addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (b) advanceTo(CLOCK.now + +b.dataset.ms); });
+$('#toDigest').onclick = () => { const H0 = DB.digestHour >= 0 ? DB.digestHour : S.digestHour; let t = dayStart(CLOCK.now) + H0 * 3600000; if (t <= CLOCK.now) t += DAY; advanceTo(t + 8000); };
+function toLocalInput(t) { const d = new Date(t); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; }
+$('#gotoBtn').onclick = () => { const v = $('#gotoDt').value; if (!v) return; const t = Date.parse(v + ':00Z'); if (t <= CLOCK.now) { toast('Время идёт только вперёд'); return; } advanceTo(t); };
+$('#speedSeg').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b) return; CLOCK.speed = +b.dataset.sp; document.querySelectorAll('#speedSeg button').forEach(x => x.classList.toggle('on', x === b)); });
+let playT;
+function setPlaying(on) {
+  CLOCK.playing = on; clearInterval(playT);
+  $('#playBtn').textContent = on ? '⏸ Пауза' : '▶ Ход';
+  if (on) playT = setInterval(() => { if (!playBusy) { playBusy = true; advanceTo(CLOCK.now + CLOCK.speed * 250).finally(() => playBusy = false); } }, 250);
+  renderClock();
+}
+let playBusy = false;
+$('#playBtn').onclick = () => setPlaying(!CLOCK.playing);
+$('#netSeg').addEventListener('click', e => { const b = e.target.closest('[data-net]'); if (!b) return; ENV.net = b.dataset.net; document.querySelectorAll('#netSeg button').forEach(x => x.classList.toggle('on', x === b)); log('ev', 'Сеть источников: ' + { ok: 'нормальная', slow: 'медленная', err: 'со сбоями' }[ENV.net]); });
+$('#warmTog').onclick = e => { ENV.warm = !ENV.warm; e.currentTarget.classList.toggle('on', ENV.warm); log('ev', 'Фоновый прогрев кэша: ' + (ENV.warm ? 'включён' : 'выключен')); };
+$('#resetBtn').onclick = () => location.reload();
+const panel = $('#panel');
+const closePanel = () => panel.classList.remove('open');
+$('#openPanel').onclick = () => panel.classList.add('open');
+$('#closePanel').onclick = closePanel;
+function refreshButtons() { $('#toDigest').textContent = `До ${pad(DB.digestHour >= 0 ? DB.digestHour : S.digestHour)}:00`; }
+
+function renderClock() {
+  $('#clockBig').firstChild.nodeValue = hms(CLOCK.now);
+  $('#clockSub').textContent = longDate(CLOCK.now);
+  $('#miniClock').textContent = `${dm(CLOCK.now)} ${hms(CLOCK.now)}`;
+  $('#clockDot').classList.toggle('live', CLOCK.playing);
+  $('#clockState').textContent = CLOCK.playing ? `идёт ×${CLOCK.speed}` : 'пауза';
+  const g = $('#gotoDt'); if (document.activeElement !== g) { g.min = toLocalInput(CLOCK.now + 60000); if (!g.value || Date.parse(g.value + ':00Z') <= CLOCK.now) g.value = toLocalInput(CLOCK.now + 3600000); }
+}
+let inspT = null; function scheduleInspect() { if (inspT) return; inspT = setTimeout(() => { inspT = null; renderInspector(); }, 120); }
+function renderInspector() {
+  const topics = DB.getSubs().map(k => TOPICS[k].name).join(' · ') || 'не выбраны', regs = DB.getRegions().map(k => REGIONS[k].name).join(' · ') || 'ещё нет пользователя';
+  const dg = nextDigestAt(), w = DB.getWeights();
+  $('#state').innerHTML = `<dt>Темы</dt><dd>${esc(topics)}</dd><dt>Регионы</dt><dd>${esc(regs)}</dd>
+    <dt>Просмотрено</dt><dd>${DB.seen.size} ссылок <span style="color:var(--ink-3)">(хранятся 7 дней)</span></dd><dt>Закладки</dt><dd>${DB.saved.length}</dd>
+    <dt>Оценки</dt><dd>${DB.votes.length ? DB.votes.filter(v => v.d > 0).length + ' 👍 · ' + DB.votes.filter(v => v.d < 0).length + ' 👎' : 'нет'}</dd>
+    <dt>Дайджест</dt><dd>${DB.digestHour < 0 ? 'выключен' : `в ${pad(DB.digestHour)}:00` + (dg ? `, ближайший ${fmtDT(dg)}` : '')}${DB.lastDigest ? `<br><span style="color:var(--ink-3)">последний: ${DB.lastDigest}</span>` : ''}</dd>
+    <dt>След. прогрев</dt><dd>${ENV.warm ? `через ${Math.max(0, Math.round((BG.nextWarm - CLOCK.now) / 1000))} с (${hm(BG.nextWarm)})` : 'выключен'}</dd>`;
+  $('#weights').innerHTML = DB.subs.size ? '<div style="font-size:11.5px;color:var(--ink-3);margin-bottom:2px">Вес темы в ленте (1 + 0,25 × сумма оценок, от 0,2 до 3)</div>' + DB.getSubs().map(k => { const v = w[k] ?? 1; return `<div class="w"><span>${TOPICS[k].name}</span><i><u style="width:${(v / 3 * 100).toFixed(0)}%"></u></i><span>×${v.toFixed(2)}</span></div>`; }).join('') : '';
+  const ents = [...CACHE.entries()].filter(([, e]) => e.exp > CLOCK.now).sort((a, b) => a[1].exp - b[1].exp);
+  $('#cacheN').textContent = ents.length + ' ключей';
+  $('#cache').innerHTML = ents.length ? ents.slice(0, 14).map(([k, e]) => { const left = Math.round((e.exp - CLOCK.now) / 1000), pc = Math.max(2, 100 * left / e.ttl); return `<div class="ce"><code>${esc(k)}</code><span>${left >= 3600 ? Math.floor(left / 3600) + ' ч' : left >= 60 ? Math.floor(left / 60) + ' мин' : left + ' с'}</span><div class="bar"><u class="${pc < 25 ? 'low' : ''}" style="width:${pc}%"></u></div></div>`; }).join('') + (ents.length > 14 ? `<p class="note" style="margin-top:6px">…и ещё ${ents.length - 14}</p>` : '') : '<p class="note">Кэш пуст. Он наполняется при сборке ленты и фоновом прогреве.</p>';
+  $('#log').innerHTML = LOG.slice(0, 40).map(l => `<div class="t-${l.kind}"><b>${hms(l.t)}</b><span>${esc(l.text)}</span></div>`).join('') || '<p class="note">Пока пусто.</p>';
+}
+
+/* ---------- автодемо ---------- */
+let demoAbort = false, demoRunning = false;
+const idle = async () => { await sleep(250); while (ACTIVE > 0 || Sender.pending > 0 || ADV > 0) await sleep(150); await sleep(500); };
+const cap = (i, n, t) => { $('#demoCap').innerHTML = `<b>Шаг ${i}/${n}.</b> ${esc(t)}`; };
+async function typeSay(text) {
+  const inp = $('#inp');
+  if (!inp) { sendUser(text); return; }
+  inp.focus({ preventScroll: true });
+  for (const ch of text) { if (demoAbort) return; inp.value += ch; inp.dispatchEvent(new Event('input')); await sleep(38); }
+  await sleep(250); inp.value = ''; inp.dispatchEvent(new Event('input')); sendUser(text);
+}
+async function press(match) {
+  const ms = [...MSGS.values()].reverse();
+  for (const m of ms) if (m.kb) for (let r = 0; r < m.kb.length; r++) for (let b = 0; b < m.kb[r].length; b++) {
+    const d = m.kb[r][b].data; if (typeof match === 'string' ? d === match : match(d)) {
+      const btn = m.el && m.el.querySelector(`.kbb[data-r="${r}"][data-b="${b}"]`);
+      if (btn) { btn.scrollIntoView({ block: 'nearest' }); btn.classList.add('pressed'); await sleep(260); btn.classList.remove('pressed'); }
+      pressKb(m, d); return true;
+    }
+  }
+  return false;
+}
+async function animateTo(target) { const from = CLOCK.now, steps = 14; for (let i = 1; i <= steps; i++) { if (demoAbort) return; await advanceTo(from + (target - from) * i / steps); await sleep(110); } }
+async function autoDemo() {
+  if (demoRunning) { demoAbort = true; return; }
+  demoRunning = true; demoAbort = false; $('#autoBtn').textContent = '⏹ Остановить'; closePanel();
+  const steps = [
+    ['Открываю бота и жму /start', async () => { if (MSGS.size === 0) { $('#startBtn') && $('#startBtn').click(); } else await typeSay('/start'); await idle(); }],
+    ['Выбираю интересы: технологии, наука, космос', async () => { for (const k of ['tech', 'science', 'space']) { await press('topic:' + k); await sleep(700); } }],
+    ['Добавляю регион: США', async () => { await typeSay('/regions'); await idle(); await press('region:us'); await sleep(900); }],
+    ['Открываю ленту: смотрите живой статус сборки', async () => { await press('open_feed'); await idle(); }],
+    ['Ставлю 👍 первой, 👎 второй и ⭐ третьей карточке', async () => { await press('vu:0'); await sleep(700); await press('vd:1'); await sleep(700); await press('sv:2'); await sleep(900); }],
+    ['Листаю дальше: «Ещё новости»', async () => { await press(d => d.startsWith('feed:')); await idle(); }],
+    ['Открываю закладки', async () => { await typeSay('/saved'); await idle(); }],
+    ['Команда /trend: что горячо прямо сейчас', async () => { await typeSay('/trend'); await idle(); }],
+    ['Поиск обычным сообщением: «космос»', async () => { await typeSay('космос'); await idle(); }],
+    ['Включаю утренний дайджест на 9:00', async () => { await typeSay('/digest 9'); await idle(); }],
+    ['Перематываю время до 9:00', async () => { await animateTo(dayStart(CLOCK.now) + 9 * 3600000 + 20000); await idle(); }],
+    ['Дайджест пришёл сам. Перематываю ещё на 2 часа', async () => { await animateTo(CLOCK.now + 2 * 3600000); await sleep(600); }],
+    ['Кнопки старой ленты устарели (кэш ленты живёт час)', async () => { await press('vu:0'); await sleep(1500); }],
+    ['Собираю новую ленту: уже прочитанное не повторяется', async () => { await typeSay('/feed'); await idle(); }],
+  ];
+  try {
+    for (let i = 0; i < steps.length; i++) { if (demoAbort) break; cap(i + 1, steps.length, steps[i][0]); await steps[i][1](); }
+    $('#demoCap').innerHTML = demoAbort ? 'Автодемо остановлено. Дальше можно пользоваться ботом вручную.' : '<b>Готово.</b> Попробуйте сами: перематывайте время, меняйте сеть, оценивайте карточки.';
+  } finally { demoRunning = false; demoAbort = false; $('#autoBtn').textContent = '▶ Показать всё автоматически'; }
+}
+$('#autoBtn').onclick = autoDemo;
+
+/* ---------- запуск ---------- */
+renderEmpty(); updateBar(); renderClock(); refreshButtons(); renderInspector();
+log('ev', 'Lire News Bot v' + S.version + ' запущен');
+setInterval(() => { renderInspector(); }, 1000);
+</script>
+<script>
+// Close the mobile control drawer with the standard Escape key.
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && panel.classList.contains('open')) closePanel();
+});
+</script>
 </body>
 </html>
